@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1",
+  "sourceFixtureVersion": "2026.10.3",
+  "dateAnchor": "relative",
+  "owningCaseIds": ["case-001", "case-a", "case-b", "case-c", "cp-case-a"],
+  "sha256": "9d66bc403385eac403b0de3be270a68e9cfe0fd42d55fb26a8b87bfa01200d79",
+  "recordCounts": { "technical": 20, "maintenance": 7, "finance": 9, "records": 10, "contracts": 13 }
+}

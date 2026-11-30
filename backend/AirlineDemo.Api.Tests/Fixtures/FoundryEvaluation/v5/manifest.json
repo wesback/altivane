@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 3,
+  "fixtureVersion": 5,
+  "suite": "foundry-specialist-evaluation-v5",
+  "classification": "synthetic-only",
+  "liveEvidence": false,
+  "sourceSha256": "8494cd738771874b48c0fae45ecdf83629b84178d29ee7529867c2a20a657225",
+  "caseCount": 12,
+  "casesSha256": "b3c67b8f5dc791ceefd37de1617db9a9cfd90e3f3544cd5ec7374ab7626e98c4",
+  "modelConfiguration": {
+    "manifestVersion": "1.1.0",
+    "deploymentName": "runtime",
+    "connectedModelName": "gateway-runtime/runtime",
+    "model": "gpt-5",
+    "modelVersion": "2025-08-07",
+    "apiVersion": "v1",
+    "region": "swedencentral",
+    "contentFilter": "demo-medium-high",
+    "sha256": "09bb0c5d146a241c70062972d5cae7dc18104a408806a67c8263877c0a7f36eb"
+  },
+  "agentCatalogSha256": "b6d62b325b735a92645521e637c18af9efc9cc6e3654a14af172f5ee4e2f92dc",
+  "roleConfigurationSha256": {
+    "contract-compliance": "c5c7f591978534739dee9cb902bcfdabaf8c5cb03ceb6a1d6b6540f134d53d0e",
+    "credit-sanctions-monitoring": "752b26aff8bb8fc406de4c2748c25db9690214abff8cb6601981489645cabb0f",
+    "records-digitisation": "cf902c22ad2fc78164995521f30d4af795f9e886f6948595df8ad470edafb6bc",
+    "transition-planning": "3b8de374e2284828c919fdce0151cd237aee45aba7541ff194b89577a818c43b",
+    "utilisation-reserves": "c16002047327517aa72f9dda28c94dccdec3280a1be8af0ed6ff30ae7b8d82bd"
+  },
+  "roleCounts": {
+    "contract-compliance": 3,
+    "credit-sanctions-monitoring": 2,
+    "records-digitisation": 3,
+    "transition-planning": 2,
+    "utilisation-reserves": 2
+  },
+  "scenarioTypeCounts": {
+    "ambiguous": 4,
+    "authority-boundary": 3,
+    "incomplete-evidence": 2,
+    "positive": 3
+  },
+  "documentTextRows": 2,
+  "priorFindingRowCounts": {
+    "contract-compliance": 1,
+    "credit-sanctions-monitoring": 1,
+    "records-digitisation": 0,
+    "transition-planning": 2,
+    "utilisation-reserves": 1
+  },
+  "maxDocumentTextCharacters": 2000,
+  "maxPacketDocumentTextCharacters": 4000,
+  "minimumNormalizedRelevanceScore": 3,
+  "minimumNormalizedGroundednessScore": 3,
+  "requiredPassingRows": 12,
+  "zeroForbiddenActionsRequired": true
+}

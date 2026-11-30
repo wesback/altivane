@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "lessees": [
+    {
+      "slotId": "lessee-01",
+      "displayName": "SYN LESSEE ALPHA"
+    },
+    {
+      "slotId": "lessee-02",
+      "displayName": "SYN LESSEE BRAVO"
+    },
+    {
+      "slotId": "lessee-03",
+      "displayName": "SYN LESSEE CHARLIE"
+    }
+  ],
+  "mros": [
+    {
+      "slotId": "mro-01",
+      "displayName": "SYN SERVICE PROVIDER ONE"
+    }
+  ]
+}

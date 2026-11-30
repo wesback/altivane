@@ -1,0 +1,3 @@
+SYNTHETIC IDENTITY CHECK
+Finding: conflicting serials ENG-CP-B-001 and ENG-CP-B-009 refer to one installation.
+Disposition: unresolved; a reviewer must reconcile the records.

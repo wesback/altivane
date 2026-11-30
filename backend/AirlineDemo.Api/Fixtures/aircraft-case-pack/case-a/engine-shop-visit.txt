@@ -1,0 +1,3 @@
+SYNTHETIC SHOP ENTRY
+Engine: ENG-CP-A-001
+Inspection date: {{DATE:-P36D}}

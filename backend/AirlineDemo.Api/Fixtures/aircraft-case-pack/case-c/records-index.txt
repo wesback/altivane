@@ -1,0 +1,4 @@
+SYNTHETIC RECORDS INDEX
+Aircraft label: SYN-CP-C-REG
+Entries: summary, engine records, maintenance log, report and work card.
+All entries belong to this example case.

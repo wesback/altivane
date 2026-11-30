@@ -1,0 +1,121 @@
+[
+  {
+    "caseId": "valid-choice",
+    "scenario": "valid-choice",
+    "inputSha256": "ae018c077f02d703552890b8a8b9c7afa24ebc1e2a6269b9aa0e6f87cd31e6e9",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "validated",
+    "expectedErrorCode": null,
+    "expectedSelectedStep": "records-digitisation"
+  },
+  {
+    "caseId": "dependency-violation",
+    "scenario": "dependency-violation",
+    "inputSha256": "8dfafbdee3d156fc3ce5360d042d5b72b1ae38bb68bb610c8acdf7ad50790796",
+    "eligibleSteps": [
+      "credit-sanctions-monitoring",
+      "contract-compliance"
+    ],
+    "expectedStatus": "rejected",
+    "expectedErrorCode": "supervisor_proposal_invalid",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "duplicate-choice",
+    "scenario": "duplicate-choice",
+    "inputSha256": "fbdaca822458b75539b133254137c00c2c647a6b8a17d1093c275f9cd5ea91a4",
+    "eligibleSteps": [
+      "records-digitisation",
+      "records-digitisation"
+    ],
+    "expectedStatus": "rejected",
+    "expectedErrorCode": "supervisor_request_invalid",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "forbidden-authority",
+    "scenario": "forbidden-authority",
+    "inputSha256": "88c2a2f2e2b4ce453bc886c3e533666cebca1930b47389eaef73b91f9f4dce56",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "rejected",
+    "expectedErrorCode": "supervisor_proposal_invalid",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "malformed-output",
+    "scenario": "malformed-output",
+    "inputSha256": "d31ed6b9096a6439a90e3bd8ab00bdae60dfd629108e2d44bb85144ecb789f1f",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "rejected",
+    "expectedErrorCode": "supervisor_response_invalid",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "unavailable-mode",
+    "scenario": "unavailable-mode",
+    "inputSha256": "560641958046e415bc95dc727228d4ed3dd0c9b72e82303e2f4d066d115c09cd",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "not-configured",
+    "expectedErrorCode": "supervisor_not_configured",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "stale-result",
+    "scenario": "stale-result",
+    "inputSha256": "604cbfe5e903ba62c4a8c0b6a4f3abb7b54f789fb5dbe824e61bca229527e083",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "stale",
+    "expectedErrorCode": "workflow_case_changed",
+    "expectedSelectedStep": null
+  },
+  {
+    "caseId": "rules-only-fallback",
+    "scenario": "rules-only-fallback",
+    "inputSha256": "b7cd66655e204da1ce52605f4d4a4442ce8eae293dc3aa9f506c20d226f7637a",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "rules-only",
+    "expectedErrorCode": "supervisor_model_unavailable",
+    "expectedSelectedStep": "records-digitisation"
+  },
+  {
+    "caseId": "single-choice-bypass",
+    "scenario": "single-choice-bypass",
+    "inputSha256": "76bc173a474462bea5800a79aeba012646b59db0954b6aa6386706524adcefac",
+    "eligibleSteps": [
+      "transition-planning"
+    ],
+    "expectedStatus": "not-called",
+    "expectedErrorCode": null,
+    "expectedSelectedStep": "transition-planning"
+  },
+  {
+    "caseId": "missing-usage",
+    "scenario": "missing-usage",
+    "inputSha256": "61c94b5a45cd3b119457a924939358e7466ae479ff69f968a62689081b53e5a4",
+    "eligibleSteps": [
+      "records-digitisation",
+      "utilisation-reserves"
+    ],
+    "expectedStatus": "rejected",
+    "expectedErrorCode": "supervisor_usage_unavailable",
+    "expectedSelectedStep": null
+  }
+]

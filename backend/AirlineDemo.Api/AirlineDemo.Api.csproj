@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Fixtures/sources/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="Fixtures/aircraft-case-pack/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../config/model-manifest.json" Link="config/model-manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../AirlineDemo.Api.Tests/Fixtures/FoundryEvaluation/v5/manifest.json" Link="evaluation/specialists/v5/manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../AirlineDemo.Api.Tests/Fixtures/FoundryEvaluation/v5/cases.jsonl" Link="evaluation/specialists/v5/cases.jsonl" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../AirlineDemo.Api.Tests/Fixtures/SupervisorEvaluation/v1/manifest.json" Link="evaluation/supervisor/v1/manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../AirlineDemo.Api.Tests/Fixtures/SupervisorEvaluation/v1/cases.json" Link="evaluation/supervisor/v1/cases.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Auth/Fixtures/demo-users-v1.json" LogicalName="AirlineDemo.Api.Auth.Fixtures.demo-users-v1.json" />
+    <EmbeddedResource Include="Agents/Fixtures/agent-integrations-v1.json" LogicalName="AirlineDemo.Api.Agents.Fixtures.agent-integrations-v1.json" />
+    <EmbeddedResource Include="Fixtures/synthetic-journey/llp-history-gap.txt" LogicalName="AirlineDemo.Api.Fixtures.synthetic-journey.llp-history-gap.txt" />
+    <EmbeddedResource Include="Fixtures/synthetic-journey/native-llp-history-gap.txt" LogicalName="AirlineDemo.Api.Fixtures.synthetic-journey.native-llp-history-gap.txt" />
+    <EmbeddedResource Include="Fixtures/synthetic-journey/llp-history-response.txt" LogicalName="AirlineDemo.Api.Fixtures.synthetic-journey.llp-history-response.txt" />
+    <EmbeddedResource Include="../../frontend/src/journey/currency-codes.json" LogicalName="AirlineDemo.Api.Agents.currency-codes.json" />
+    <PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.24.0" />
+    <PackageReference Include="OpenAI" Version="2.14.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.3.0" />
+    <EmbeddedResource Include="Fixtures/sources/technical.json" LogicalName="AirlineDemo.Api.Fixtures.sources.technical.json" />
+    <EmbeddedResource Include="Fixtures/sources/finance.json" LogicalName="AirlineDemo.Api.Fixtures.sources.finance.json" />
+    <EmbeddedResource Include="Fixtures/sources/maintenance.json" LogicalName="AirlineDemo.Api.Fixtures.sources.maintenance.json" />
+    <EmbeddedResource Include="Fixtures/sources/records.json" LogicalName="AirlineDemo.Api.Fixtures.sources.records.json" />
+    <EmbeddedResource Include="Fixtures/sources/contracts.json" LogicalName="AirlineDemo.Api.Fixtures.sources.contracts.json" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Azure.Monitor.OpenTelemetry.Exporter" Version="1.3.0" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.30.1" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.15.3" />
+    <!-- Pin the transitive SQL client dependency to the patched 9.x release. -->
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.24.0" />
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.24.0" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="2.0.1" />
+    <PackageReference Include="Microsoft.ML.Tokenizers.Data.O200kBase" Version="2.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.21" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+  <!-- Publish builds the React client and stages frontend/dist into the published wwwroot (DD-013).
+       The container build already stages the client into wwwroot from its node stage and sets SkipClientBuild=true. -->
+  <Target Name="BuildAndStageClient" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(SkipClientBuild)' != 'true'">
+    <Exec Command="npm --prefix &quot;$(MSBuildProjectDirectory)/../../frontend&quot; run build" />
+    <ItemGroup>
+      <ClientBuildFile Include="$(MSBuildProjectDirectory)/../../frontend/dist/**/*" />
+    </ItemGroup>
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(ClientBuildFile)" RelativePath="wwwroot/%(ClientBuildFile.RecursiveDir)%(ClientBuildFile.Filename)%(ClientBuildFile.Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AirlineDemo.Api.Tests" />
+  </ItemGroup>
+</Project>

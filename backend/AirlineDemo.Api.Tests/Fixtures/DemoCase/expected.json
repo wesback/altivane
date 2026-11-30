@@ -1,0 +1,117 @@
+{
+  "caseId": "ALT-CASE-01",
+  "seed": 1801,
+  "notice": "Fictional example documents for training and rehearsal; they are not operational records.",
+  "caseTiming": {
+    "intake": "P0D",
+    "returnDue": "\u002BP247D",
+    "aircraft": {
+      "storedId": "SYN-AC-001",
+      "displayLabel": "SYN-AIR-001"
+    },
+    "engine": {
+      "storedId": "EN-SYN-4163"
+    }
+  },
+  "documents": [
+    {
+      "id": "DOC-01",
+      "file": "DOC-01-release-aircraft-baseline.pdf",
+      "type": "Certificate of release to service (aircraft)",
+      "situation": "baseline-complete",
+      "shows": "Aircraft release with fictional work and sign-off fields",
+      "accepted": true,
+      "rejectionReason": null,
+      "finding": null,
+      "policyAction": "ingest-and-link-aircraft"
+    },
+    {
+      "id": "DOC-02",
+      "file": "DOC-02-shop-visit-engine-baseline.pdf",
+      "type": "Engine shop-visit report",
+      "situation": "baseline-complete",
+      "shows": "Engine identity and usage totals from a sample visit",
+      "accepted": true,
+      "rejectionReason": null,
+      "finding": null,
+      "policyAction": "ingest-and-link-engine"
+    },
+    {
+      "id": "DOC-03",
+      "file": "DOC-03-release-component-a-baseline.pdf",
+      "type": "Component release certificate",
+      "situation": "baseline-complete",
+      "shows": "Serviceable pump with a complete example history",
+      "accepted": true,
+      "rejectionReason": null,
+      "finding": null,
+      "policyAction": "ingest-and-link-component"
+    },
+    {
+      "id": "DOC-04",
+      "file": "DOC-04-release-llp-missing-history.pdf",
+      "type": "Engine life-limited part release certificate",
+      "situation": "missing-required-history",
+      "shows": "Engine disk release with its life-history document absent",
+      "accepted": false,
+      "rejectionReason": "REQUIRED_HISTORY_MISSING: signed history not supplied",
+      "finding": null,
+      "policyAction": "reject-and-request-history"
+    },
+    {
+      "id": "DOC-05",
+      "file": "DOC-05-shop-visit-engine-ambiguous-id.pdf",
+      "type": "Engine shop-visit report",
+      "situation": "ambiguous-identity",
+      "shows": "One engine digit differs despite identical usage totals",
+      "accepted": false,
+      "rejectionReason": null,
+      "finding": "AMBIGUOUS_IDENTITY: EN-SYN-4164 differs from EN-SYN-4163 while usage totals match",
+      "policyAction": "hold-for-human-identity-check"
+    },
+    {
+      "id": "DOC-06",
+      "file": "DOC-06-corrupt-release-aircraft.pdf",
+      "type": "Certificate of release to service (aircraft)",
+      "situation": "corrupt-file",
+      "shows": "Damaged copy of the first aircraft record",
+      "accepted": false,
+      "rejectionReason": "CORRUPT_FILE: damaged document requires resubmission",
+      "finding": null,
+      "policyAction": "reject-and-request-resubmission"
+    },
+    {
+      "id": "DOC-07",
+      "file": "DOC-07-truncated-release-aircraft.pdf",
+      "type": "Certificate of release to service (aircraft)",
+      "situation": "truncated-file",
+      "shows": "Incomplete copy of the first aircraft record",
+      "accepted": false,
+      "rejectionReason": "TRUNCATED_FILE: end-of-file marker missing",
+      "finding": null,
+      "policyAction": "reject-and-request-resubmission"
+    },
+    {
+      "id": "DOC-08",
+      "file": "DOC-08-contradictory-llp-disk-overhaul.pdf",
+      "type": "Life-limited part overhaul record",
+      "situation": "contradictory-later-document",
+      "shows": "Later disk record has a lower cumulative cycle total",
+      "accepted": false,
+      "rejectionReason": null,
+      "finding": "CONTRADICTION: SYN-LLP-0472 shows 2520 cycles after a prior record of 2630",
+      "policyAction": "hold-and-flag-for-review; DOC-04 is not overwritten"
+    },
+    {
+      "id": "DOC-09",
+      "file": "DOC-09-partner-ack-component-a.pdf",
+      "type": "Partner acknowledgement",
+      "situation": "partner-linked-response",
+      "shows": "Partner response identifies the pump from DOC-03",
+      "accepted": true,
+      "rejectionReason": null,
+      "finding": "LINKED: SYN-ACK-001 identifies the component in DOC-03",
+      "policyAction": "link-partner-response-to-DOC-03"
+    }
+  ]
+}

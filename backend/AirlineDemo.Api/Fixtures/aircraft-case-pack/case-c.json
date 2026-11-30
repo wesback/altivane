@@ -1,0 +1,47 @@
+{
+  "caseId": "cp-case-c",
+  "synthetic": true,
+  "generatorReference": "synthetic-case-pack-recreated-v2",
+  "aircraftCount": 1,
+  "engineCount": 1,
+  "aircraftRegistration": {
+    "value": "SYN-CP-C-REG",
+    "synthetic": true
+  },
+  "serialNumbers": [
+    { "kind": "aircraft", "value": "SYN-CP-C-AIR-001", "synthetic": true },
+    { "kind": "engine", "value": "SYN-CP-C-ENG-001", "synthetic": true },
+    { "kind": "component", "value": "SYN-CP-C-CMP-001", "synthetic": true, "componentId": "ENG-CP-C-001" },
+    { "kind": "component", "value": "SYN-CP-C-CMP-002", "synthetic": true, "componentId": "MLG-CP-C-003" }
+  ],
+  "components": [
+    {
+      "componentId": "ENG-CP-C-001",
+      "evidenceDocumentPaths": [
+        "case-c/aircraft-summary.txt",
+        "case-c/engine-history-index.txt",
+        "case-c/engine-serial-record.txt",
+        "case-c/engine-shop-visit.txt",
+        "case-c/maintenance-log.txt",
+        "case-c/records-index.txt"
+      ]
+    },
+    {
+      "componentId": "MLG-CP-C-003",
+      "evidenceDocumentPaths": [
+        "case-c/blocked-document.txt",
+        "case-c/work-card.txt"
+      ]
+    }
+  ],
+  "documents": [
+    { "path": "case-c/aircraft-summary.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/engine-history-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/engine-serial-record.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/engine-shop-visit.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/maintenance-log.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/records-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/blocked-document.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+    { "path": "case-c/work-card.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" }
+  ]
+}

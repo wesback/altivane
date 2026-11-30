@@ -1,0 +1,212 @@
+{
+  "sourceId": "technical",
+  "records": [
+    {
+      "recordId": "tech-airworthiness-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "airworthiness_status",
+      "synthetic": true,
+      "payload": { "status": "airworthy", "directive": "SYN-AD-LEG-014", "directiveStatus": "complied" }
+    },
+    {
+      "recordId": "tech-component-001",
+      "recordVersion": 2,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "component_identity",
+      "synthetic": true,
+      "payload": { "partNumber": "SYN-ENG-042A", "serialNumber": "EN-SYN-4163", "position": "engine_1" }
+    },
+    {
+      "recordId": "tech-utilization-prior-period",
+      "recordVersion": 2,
+      "asOf": "MONTH:-2:END",
+      "caseId": "case-001",
+      "kind": "utilization",
+      "synthetic": true,
+      "payload": { "periodStart": "MONTH:-2:START", "periodEnd": "MONTH:-2:END", "hours": "149.0", "cycles": "71" }
+    },
+    {
+      "recordId": "tech-utilization-reference-month",
+      "recordVersion": 1,
+      "asOf": "MONTH:-1:END",
+      "caseId": "case-001",
+      "kind": "utilization",
+      "synthetic": true,
+      "payload": { "periodStart": "MONTH:-1:START", "periodEnd": "MONTH:-1:END", "hours": "157", "cycles": "73" }
+    },
+    {
+      "recordId": "tech-applicability-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "SYN-AD-LEG-014", "regime": "EASA", "responsibleParty": "lessee-operator" }
+    },
+    {
+      "recordId": "tech-app-cape-town-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-CAPE-TOWN", "regime": "Cape Town", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-app-gdpr-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-GDPR", "regime": "GDPR", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-app-ifrs16-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-IFRS16", "regime": "IFRS 16", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-app-sanctions-eu-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-SANCTIONS-EU", "regime": "EU sanctions", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-app-sanctions-us-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-SANCTIONS-US", "regime": "US sanctions", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-app-sanctions-uk-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "REQ-SANCTIONS-UK", "regime": "UK sanctions", "responsibleParty": "unassigned" }
+    },
+    {
+      "recordId": "tech-a-airworthiness-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "airworthiness_status",
+      "synthetic": true,
+      "payload": { "status": "airworthy", "directive": "SYN-AD-LEG-021", "directiveStatus": "complied" }
+    },
+    {
+      "recordId": "tech-a-component-001",
+      "recordVersion": 2,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "component_identity",
+      "synthetic": true,
+      "payload": { "partNumber": "SYN-ENG-042A", "serialNumber": "SYN-SN-04173", "position": "engine_1" }
+    },
+    {
+      "recordId": "tech-a-utilization-reference-month",
+      "recordVersion": 1,
+      "asOf": "MONTH:-1:END",
+      "caseId": "case-a",
+      "kind": "utilization",
+      "synthetic": true,
+      "payload": { "periodStart": "MONTH:-1:START", "periodEnd": "MONTH:-1:END", "hours": "168.0", "cycles": "83" }
+    },
+    {
+      "recordId": "tech-a-applicability-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "SYN-AD-LEG-021", "regime": "EASA", "responsibleParty": "camo" }
+    },
+    {
+      "recordId": "tech-b-airworthiness-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "airworthiness_status",
+      "synthetic": true,
+      "payload": { "status": "airworthy", "directive": "SYN-AD-LEG-014", "directiveStatus": "complied" }
+    },
+    {
+      "recordId": "tech-b-component-001",
+      "recordVersion": 2,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "component_identity",
+      "synthetic": true,
+      "payload": { "partNumber": "SYN-ENG-042A", "serialNumber": "SYN-SN-04271", "position": "engine_1" }
+    },
+    {
+      "recordId": "tech-b-utilization-reference-month",
+      "recordVersion": 1,
+      "asOf": "MONTH:-1:END",
+      "caseId": "case-b",
+      "kind": "utilization",
+      "synthetic": true,
+      "payload": { "periodStart": "MONTH:-1:START", "periodEnd": "MONTH:-1:END", "hours": "182.5", "cycles": "88" }
+    },
+    {
+      "recordId": "tech-b-applicability-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "SYN-AD-LEG-014", "regime": "FAA-121", "responsibleParty": "lessee-operator" }
+    },
+    {
+      "recordId": "tech-c-airworthiness-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "airworthiness_status",
+      "synthetic": true,
+      "payload": { "status": "airworthy", "directive": "SYN-AD-LEG-009", "directiveStatus": "complied" }
+    },
+    {
+      "recordId": "tech-c-component-001",
+      "recordVersion": 2,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "component_identity",
+      "synthetic": true,
+      "payload": { "partNumber": "SYN-ENG-042A", "serialNumber": "SYN-SN-04368", "position": "engine_1" }
+    },
+    {
+      "recordId": "tech-c-applicability-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "applicability",
+      "synthetic": true,
+      "payload": { "requirementId": "SYN-AD-LEG-009", "regime": "EASA", "responsibleParty": "camo" }
+    },
+    {
+      "recordId": "tech-cp-a-utilization-reference-month",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "cp-case-a",
+      "kind": "utilization",
+      "synthetic": true,
+      "payload": { "periodStart": "MONTH:-1:START", "periodEnd": "MONTH:-1:END", "hours": "168.0", "cycles": "83" }
+    }
+  ]
+}

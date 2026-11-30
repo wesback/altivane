@@ -1,0 +1,95 @@
+{
+  "sourceId": "records",
+  "records": [
+    {
+      "recordId": "rec-doc-arr-0011",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "DOC-01", "documentVersion": "1", "containsPersonalData": false, "documentType": "release-to-service", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-doc-arr-0012",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "DOC-03", "documentVersion": "1", "containsPersonalData": true, "subjectName": "SYN-PERSON-NAME-01", "licenseNumber": "SYN-LICENSE-NUMBER-01", "documentType": "component-release", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-doc-arr-0013",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "DOC-02", "documentVersion": "1", "containsPersonalData": false, "documentType": "shop-visit-record", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-a-doc-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCA001", "documentVersion": "1", "containsPersonalData": false, "documentType": "release-to-service", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-a-doc-002",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCA002", "documentVersion": "1", "containsPersonalData": false, "documentType": "shop-visit-record", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-b-doc-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCB001", "documentVersion": "1", "containsPersonalData": false, "documentType": "release-to-service", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-b-doc-002",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCB002", "documentVersion": "1", "containsPersonalData": false, "documentType": "component-release", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-c-doc-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCC001", "documentVersion": "1", "containsPersonalData": false, "documentType": "release-to-service", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-c-doc-002",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCC002", "documentVersion": "1", "containsPersonalData": false, "documentType": "shop-visit-record", "parseStatus": "complete" }
+    },
+    {
+      "recordId": "rec-c-doc-003",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "document_index",
+      "synthetic": true,
+      "payload": { "documentId": "SYN-DOCC003", "documentVersion": "1", "containsPersonalData": false, "documentType": "component-release", "parseStatus": "blocked" }
+    }
+  ]
+}

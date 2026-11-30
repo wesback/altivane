@@ -1,0 +1,46 @@
+<policies>
+  <inbound>
+    <base />
+    <validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="gateway caller identity rejected" output-token-variable-name="caller-jwt">
+      <openid-config url="https://login.microsoftonline.com/${tenant_id}/v2.0/.well-known/openid-configuration" />
+      <audiences><audience>${audience}</audience><audience>${client_id}</audience></audiences>
+      <required-claims>
+        <claim name="oid" match="any">
+          <value>${principal_id}</value>
+          <value>${application_principal_id}</value>
+        </claim>
+        <claim name="roles" match="any"><value>Gateway.Invoke</value></claim>
+      </required-claims>
+    </validate-jwt>
+    <choose>
+      <when condition='@{
+        if (context.Request.Url.Query.Count != 0) { return true; }
+        try {
+          var body = context.Request.Body.As<Newtonsoft.Json.Linq.JObject>(preserveContent: true);
+          if (body == null || body["model"]?.Type != Newtonsoft.Json.Linq.JTokenType.String) { return true; }
+          var caller = ((Jwt)context.Variables["caller-jwt"]).Claims.GetValueOrDefault("oid", "");
+          if (caller == "${application_principal_id}" && context.Operation.Id != "runtime") { return true; }
+          var model = (string)body["model"];
+          return !((context.Operation.Id == "runtime" && model == "runtime") ||
+                   (context.Operation.Id == "judge" && model == "judge"));
+        } catch { return true; }
+      }'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_model_forbidden"}}</set-body></return-response>
+      </when>
+    </choose>
+    <set-body>@(context.Request.Body.As<Newtonsoft.Json.Linq.JObject>().ToString(Newtonsoft.Json.Formatting.None))</set-body>
+    <set-header name="api-key" exists-action="delete" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <llm-token-limit counter-key='@("foundry-model-" + ((Jwt)context.Variables["caller-jwt"]).Claims.GetValueOrDefault("oid", ""))' tokens-per-minute="${tokens_per_minute}" estimate-prompt-tokens="false" />
+    <llm-emit-token-metric namespace="airline-foundry-model-gateway">
+      <dimension name="API ID" />
+      <dimension name="Operation ID" />
+    </llm-emit-token-metric>
+    <set-backend-service base-url="https://${account_name}.services.ai.azure.com" />
+    <rewrite-uri template='@(context.Operation.Id == "runtime" ? "/openai/v1/responses" : "/openai/v1/chat/completions")' copy-unmatched-params="false" />
+    <authentication-managed-identity resource="https://cognitiveservices.azure.com" />
+  </inbound>
+  <backend><forward-request buffer-request-body="true" timeout="60" /></backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

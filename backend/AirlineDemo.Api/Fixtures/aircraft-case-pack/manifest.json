@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.5",
+  "dateAnchor": "relative",
+  "productOwnerReviewReference": "synthetic-review-pending",
+  "sha256": "0d4be765c4c9cdf6bda29bfc4ce9023e968ca01e036cbdbf31f0d59bb420e422",
+  "cases": [
+    {
+      "caseId": "cp-case-a", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2", "aircraftCount": 1, "engineCount": 1,
+      "aircraftRegistration": { "value": "SYN-CP-A-REG", "synthetic": true },
+      "serialNumbers": [
+        { "kind": "aircraft", "value": "SYN-CP-A-AIR-001", "synthetic": true },
+        { "kind": "engine", "value": "SYN-CP-A-ENG-001", "synthetic": true },
+        { "kind": "component", "value": "SYN-CP-A-CMP-001", "synthetic": true, "componentId": "ENG-CP-A-001" },
+        { "kind": "component", "value": "SYN-CP-A-CMP-002", "synthetic": true, "componentId": "LLP-DISK-CP-A-017" }
+      ],
+      "components": [
+        { "componentId": "ENG-CP-A-001", "evidenceDocumentPaths": ["case-a/aircraft-summary.txt", "case-a/engine-history-index.txt", "case-a/engine-shop-visit.txt", "case-a/engine-serial-record.txt", "case-a/maintenance-log.txt"] },
+        { "componentId": "LLP-DISK-CP-A-017", "evidenceDocumentPaths": ["case-a/llp-installation-record.txt", "case-a/llp-history-gap.txt", "case-a/records-index.txt"] }
+      ],
+      "documents": [
+        { "path": "case-a/aircraft-summary.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/engine-history-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/engine-shop-visit.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/engine-serial-record.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/llp-installation-record.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/llp-history-gap.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/maintenance-log.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-a/records-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" }
+      ]
+    },
+    {
+      "caseId": "cp-case-b", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2", "aircraftCount": 1, "engineCount": 1,
+      "aircraftRegistration": { "value": "SYN-CP-B-REG", "synthetic": true },
+      "serialNumbers": [
+        { "kind": "aircraft", "value": "SYN-CP-B-AIR-001", "synthetic": true },
+        { "kind": "engine", "value": "SYN-CP-B-ENG-001", "synthetic": true },
+        { "kind": "component", "value": "SYN-CP-B-CMP-001", "synthetic": true, "componentId": "ENG-CP-B-001" },
+        { "kind": "component", "value": "SYN-CP-B-CMP-002", "synthetic": true, "componentId": "FAN-DISK-CP-B-021" }
+      ],
+      "components": [
+        { "componentId": "ENG-CP-B-001", "evidenceDocumentPaths": ["case-b/aircraft-summary.txt", "case-b/engine-history-index.txt", "case-b/engine-serial-record.txt", "case-b/engine-shop-visit.txt", "case-b/identity-conflict.txt"] },
+        { "componentId": "FAN-DISK-CP-B-021", "evidenceDocumentPaths": ["case-b/component-release.txt", "case-b/maintenance-log.txt", "case-b/records-index.txt"] }
+      ],
+      "documents": [
+        { "path": "case-b/aircraft-summary.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/engine-history-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/engine-serial-record.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/engine-shop-visit.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/maintenance-log.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/records-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/identity-conflict.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-b/component-release.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" }
+      ]
+    },
+    {
+      "caseId": "cp-case-c", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2", "aircraftCount": 1, "engineCount": 1,
+      "aircraftRegistration": { "value": "SYN-CP-C-REG", "synthetic": true },
+      "serialNumbers": [
+        { "kind": "aircraft", "value": "SYN-CP-C-AIR-001", "synthetic": true },
+        { "kind": "engine", "value": "SYN-CP-C-ENG-001", "synthetic": true },
+        { "kind": "component", "value": "SYN-CP-C-CMP-001", "synthetic": true, "componentId": "ENG-CP-C-001" },
+        { "kind": "component", "value": "SYN-CP-C-CMP-002", "synthetic": true, "componentId": "MLG-CP-C-003" }
+      ],
+      "components": [
+        { "componentId": "ENG-CP-C-001", "evidenceDocumentPaths": ["case-c/aircraft-summary.txt", "case-c/engine-history-index.txt", "case-c/engine-serial-record.txt", "case-c/engine-shop-visit.txt", "case-c/maintenance-log.txt", "case-c/records-index.txt"] },
+        { "componentId": "MLG-CP-C-003", "evidenceDocumentPaths": ["case-c/blocked-document.txt", "case-c/work-card.txt"] }
+      ],
+      "documents": [
+        { "path": "case-c/aircraft-summary.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/engine-history-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/engine-serial-record.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/engine-shop-visit.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/maintenance-log.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/records-index.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/blocked-document.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" },
+        { "path": "case-c/work-card.txt", "synthetic": true, "generatorReference": "synthetic-case-pack-recreated-v2" }
+      ]
+    }
+  ],
+  "files": [
+    "case-a.json",
+    "case-a/aircraft-summary.txt", "case-a/engine-history-index.txt", "case-a/engine-shop-visit.txt", "case-a/engine-serial-record.txt",
+    "case-a/llp-history-gap.txt", "case-a/llp-installation-record.txt", "case-a/maintenance-log.txt", "case-a/records-index.txt",
+    "case-b.json",
+    "case-b/aircraft-summary.txt", "case-b/component-release.txt", "case-b/engine-history-index.txt", "case-b/engine-serial-record.txt",
+    "case-b/engine-shop-visit.txt", "case-b/identity-conflict.txt", "case-b/maintenance-log.txt", "case-b/records-index.txt",
+    "case-c.json",
+    "case-c/aircraft-summary.txt", "case-c/blocked-document.txt", "case-c/engine-history-index.txt", "case-c/engine-serial-record.txt",
+    "case-c/engine-shop-visit.txt", "case-c/maintenance-log.txt", "case-c/records-index.txt", "case-c/work-card.txt"
+  ]
+}

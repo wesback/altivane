@@ -1,0 +1,67 @@
+#cloud-config
+${runner_label == "private-acr" ? "# Registers this VM as a self-hosted GitHub Actions runner with the private-acr label." : "# Registers this VM as a self-hosted GitHub Actions runner with a deployment-specific label."}
+# The GitHub token is read from Key Vault through the private endpoint with the VM's managed identity.
+write_files:
+  - path: /usr/local/sbin/register-github-runner.sh
+    permissions: "0700"
+    owner: root:root
+    content: |
+      #!/bin/bash
+      set -euo pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y ca-certificates curl gnupg lsb-release jq git unzip gh docker.io docker-buildx
+      keys=$(mktemp -d)
+      trap 'rm -rf "$keys"' EXIT
+      arch=$(dpkg --print-architecture)
+      codename=$(lsb_release -cs)
+      curl -fsSL https://packages.microsoft.com/keys/microsoft.asc -o "$keys/microsoft.asc"
+      gpg --batch --dearmor --yes -o /usr/share/keyrings/microsoft-prod.gpg "$keys/microsoft.asc"
+      echo "deb [arch=$arch signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/repos/azure-cli/ $codename main" \
+        > /etc/apt/sources.list.d/azure-cli.list
+      apt-get update
+      apt-get install -y azure-cli
+      systemctl enable --now docker
+      id runner >/dev/null 2>&1 || useradd --create-home --shell /bin/bash runner
+      usermod -aG docker runner
+
+      dir=/home/runner/actions-runner
+      [ -f "$dir/.runner" ] && exit 0
+      version=2.338.2
+      sha256=baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40
+      mkdir -p "$dir"
+      runner_archive=$(mktemp)
+      curl -fsSL -o "$runner_archive" "https://github.com/actions/runner/releases/download/v$version/actions-runner-linux-x64-$version.tar.gz"
+      echo "$sha256  $runner_archive" | sha256sum -c -
+      tar -xzf "$runner_archive" -C "$dir"
+      rm -f "$runner_archive"
+      chown -R runner:runner "$dir"
+      "$dir/bin/installdependencies.sh"
+
+      # The role assignment propagates after boot and the deployer sets the token after the first apply
+      # (the secret starts as "unset"), so retry once a minute for up to 24 hours.
+      registration=
+      for _ in $(seq 1 1440); do
+        if access=$(curl -fsS -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fvault.azure.net&client_id=${client_id}" | jq -er .access_token) &&
+          github_token=$(curl -fsS -H "Authorization: Bearer $access" "https://${key_vault_name}.vault.azure.net/secrets/${secret_name}?api-version=7.4" | jq -er .value) &&
+          [ "$github_token" != unset ]; then
+          if [[ "$github_token" == registration:* ]]; then
+            registration=$${github_token#registration:}
+            break
+          elif registration=$(curl -fsS -X POST -H "Authorization: Bearer $github_token" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${repository}/actions/runners/registration-token" | jq -er .token); then
+            break
+          fi
+        fi
+        registration=
+        sleep 60
+      done
+      unset github_token access
+      [ -n "$registration" ] || { echo "no usable GitHub token in Key Vault secret ${secret_name}" >&2; exit 1; }
+      sudo -u runner "$dir/config.sh" --unattended --url "https://github.com/${repository}" --token "$registration" \
+        --name "${runner_name}" --labels ${runner_label} --replace
+      cd "$dir"
+      ./svc.sh install runner
+      ./svc.sh start
+runcmd:
+  - [/usr/local/sbin/register-github-runner.sh]

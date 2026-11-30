@@ -1,0 +1,242 @@
+{
+  "contractVersion": 1,
+  "packVersion": "0.4.0",
+  "rack": {
+    "units": [
+      {
+        "node": "RackUnitTechnical",
+        "source": "technical"
+      },
+      {
+        "node": "RackUnitMaintenance",
+        "source": "maintenance"
+      },
+      {
+        "node": "RackUnitFinance",
+        "source": "finance"
+      },
+      {
+        "node": "RackUnitRecords",
+        "source": "records"
+      },
+      {
+        "node": "RackUnitContracts",
+        "source": "contracts"
+      }
+    ],
+    "synthetic": true,
+    "realPerson": false,
+    "realAircraftType": false,
+    "brandMarks": false
+  },
+  "avatar": {
+    "hardHat": {
+      "node": "HardHat",
+      "color": "#FFD400"
+    },
+    "synthetic": true,
+    "realPerson": false,
+    "brandMarks": false
+  },
+  "aircraft": {
+    "models": [
+      {
+        "caseId": "cp-case-a",
+        "category": "narrow-body",
+        "synthetic": true,
+        "realAircraftType": false,
+        "realPerson": false,
+        "brandMarks": false,
+        "nodes": {
+          "aircraft": "AircraftA",
+          "engine": "EngineA",
+          "component1": "ComponentA1",
+          "component2": "ComponentA2",
+          "objectIds": [
+            "SYN-CP-A-AIR-001",
+            "SYN-CP-A-ENG-001",
+            "SYN-CP-A-CMP-001",
+            "SYN-CP-A-CMP-002"
+          ]
+        }
+      },
+      {
+        "caseId": "cp-case-b",
+        "category": "regional",
+        "synthetic": true,
+        "realAircraftType": false,
+        "realPerson": false,
+        "brandMarks": false,
+        "nodes": {
+          "aircraft": "AircraftB",
+          "engine": "EngineB",
+          "component1": "ComponentB1",
+          "component2": "ComponentB2",
+          "objectIds": [
+            "SYN-CP-B-AIR-001",
+            "SYN-CP-B-ENG-001",
+            "SYN-CP-B-CMP-001",
+            "SYN-CP-B-CMP-002"
+          ]
+        }
+      },
+      {
+        "caseId": "cp-case-c",
+        "category": "wide-body",
+        "synthetic": true,
+        "realAircraftType": false,
+        "realPerson": false,
+        "brandMarks": false,
+        "nodes": {
+          "aircraft": "AircraftC",
+          "engine": "EngineC",
+          "component1": "ComponentC1",
+          "component2": "ComponentC2",
+          "objectIds": [
+            "SYN-CP-C-AIR-001",
+            "SYN-CP-C-ENG-001",
+            "SYN-CP-C-CMP-001",
+            "SYN-CP-C-CMP-002"
+          ]
+        }
+      }
+    ]
+  },
+  "objectIds": [
+    "SYN-CP-A-AIR-001",
+    "SYN-CP-A-ENG-001",
+    "SYN-CP-A-CMP-001",
+    "SYN-CP-A-CMP-002",
+    "SYN-CP-B-AIR-001",
+    "SYN-CP-B-ENG-001",
+    "SYN-CP-B-CMP-001",
+    "SYN-CP-B-CMP-002",
+    "SYN-CP-C-AIR-001",
+    "SYN-CP-C-ENG-001",
+    "SYN-CP-C-CMP-001",
+    "SYN-CP-C-CMP-002"
+  ],
+  "layout": {
+    "floorPolygon": [
+      {
+        "x": -45,
+        "z": -25
+      },
+      {
+        "x": 45,
+        "z": -25
+      },
+      {
+        "x": 45,
+        "z": 25
+      },
+      {
+        "x": -45,
+        "z": 25
+      }
+    ],
+    "floorSlab": {
+      "width": 90,
+      "height": 0.2,
+      "depth": 50,
+      "topY": 0
+    },
+    "aircraft": [
+      {
+        "caseId": "cp-case-a",
+        "centre": {
+          "x": -28,
+          "z": 0
+        },
+        "dimensions": {
+          "length": 24,
+          "span": 22,
+          "height": 7
+        },
+        "footprint": {
+          "minX": -39,
+          "maxX": -17,
+          "minZ": -12,
+          "maxZ": 12
+        },
+        "marker": {
+          "x": -28,
+          "z": 14
+        }
+      },
+      {
+        "caseId": "cp-case-b",
+        "centre": {
+          "x": -4,
+          "z": -2
+        },
+        "dimensions": {
+          "length": 18,
+          "span": 17,
+          "height": 6
+        },
+        "footprint": {
+          "minX": -12.5,
+          "maxX": 4.5,
+          "minZ": -11,
+          "maxZ": 7
+        },
+        "marker": {
+          "x": -4,
+          "z": 9
+        }
+      },
+      {
+        "caseId": "cp-case-c",
+        "centre": {
+          "x": 25,
+          "z": 0
+        },
+        "dimensions": {
+          "length": 32,
+          "span": 30,
+          "height": 10
+        },
+        "footprint": {
+          "minX": 10,
+          "maxX": 40,
+          "minZ": -16,
+          "maxZ": 16
+        },
+        "marker": {
+          "x": 25,
+          "z": 18
+        }
+      }
+    ],
+    "rack": {
+      "footprint": {
+        "minX": -1,
+        "maxX": 1,
+        "minZ": 20,
+        "maxZ": 22
+      },
+      "height": 2.2,
+      "frontZ": 20
+    },
+    "interactionCircle": {
+      "centre": {
+        "x": 0,
+        "z": 18.5
+      },
+      "radius": 1.5
+    },
+    "avatarStart": {
+      "x": -4,
+      "z": 18.5
+    },
+    "cameraBox": {
+      "minX": -60,
+      "maxX": 60,
+      "minY": 0.5,
+      "maxY": 40,
+      "minZ": -45,
+      "maxZ": 45
+    }
+  }
+}

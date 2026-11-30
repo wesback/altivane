@@ -1,0 +1,4 @@
+SYNTHETIC MAINTENANCE LOG
+Aircraft label: SYN-CP-A-REG
+Entry: routine task recorded {{DATE:-P36D}}.
+This entry does not determine operational release.

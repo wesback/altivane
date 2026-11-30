@@ -1,0 +1,122 @@
+{
+  "sourceId": "finance",
+  "records": [
+    {
+      "recordId": "fin-lease-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "lease_terms",
+      "synthetic": true,
+      "payload": { "leaseId": "SYN-LEASE-001", "billingPeriod": "monthly", "reserveBasis": "flight_hour_and_cycle", "currency": "USD" }
+    },
+    {
+      "recordId": "fin-reserve-rate-hour-prior",
+      "recordVersion": 1,
+      "asOf": "MONTH:-2:START",
+      "caseId": "case-001",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "rateBasis": "per_flight_hour", "rate": "305.00", "currency": "USD", "effectiveFrom": "MONTH:-2:START" }
+    },
+    {
+      "recordId": "fin-reserve-rate-hour-current",
+      "recordVersion": 2,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "rateBasis": "per_flight_hour", "rate": "425.00", "currency": "USD", "effectiveFrom": "P0D" }
+    },
+    {
+      "recordId": "fin-reserve-rate-cycle-current",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "rateBasis": "per_cycle", "rate": "260.00", "currency": "USD", "effectiveFrom": "P0D" }
+    },
+    {
+      "recordId": "fin-reserve-ledger-reference",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "47885.00", "collectedAmount": "44285.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P30D", "rateBasis": "per_flight_hour", "rate": "305.00" }
+    },
+    {
+      "recordId": "fin-a-reserve-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "54600.00", "collectedAmount": "54600.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D", "rateBasis": "per_flight_hour", "rate": "325.00" }
+    },
+    {
+      "recordId": "fin-a-rent-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "rent",
+      "synthetic": true,
+      "payload": { "recordedAmount": "218000.00", "collectedAmount": "218000.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D" }
+    },
+    {
+      "recordId": "fin-a-deposit-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "security_deposit",
+      "synthetic": true,
+      "payload": { "recordedAmount": "654000.00", "collectedAmount": "654000.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D" }
+    },
+    {
+      "recordId": "fin-b-reserve-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "59312.50", "collectedAmount": "46000.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "-P10D", "rateBasis": "per_flight_hour", "rate": "325.00" }
+    },
+    {
+      "recordId": "fin-b-rent-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "rent",
+      "synthetic": true,
+      "payload": { "recordedAmount": "173000.00", "collectedAmount": "173000.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "-P10D" }
+    },
+    {
+      "recordId": "fin-c-reserve-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "51250.00", "collectedAmount": "51250.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D", "rateBasis": "per_flight_hour", "rate": "325.00" }
+    },
+    {
+      "recordId": "fin-cp-a-reserve-hour-reference",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "cp-case-a",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "54600.00", "collectedAmount": "49000.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D", "rateBasis": "per_flight_hour", "rate": "325.00" }
+    },
+    {
+      "recordId": "fin-cp-a-reserve-cycle-reference",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "cp-case-a",
+      "kind": "maintenance_reserve",
+      "synthetic": true,
+      "payload": { "recordedAmount": "1099.34", "collectedAmount": "0.00", "currency": "USD", "period": "MONTH:-1", "dueDate": "+P9D", "rateBasis": "per_cycle", "rate": "13.245" }
+    }
+  ]
+}

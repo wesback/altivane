@@ -1,0 +1,5 @@
+SYNTHETIC AIRCRAFT RECORD
+Case: cp-case-b
+Intake: {{DATE:P0D}}
+Registration label: SYN-CP-B-REG
+Category: regional

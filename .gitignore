@@ -1,0 +1,51 @@
+.copilot-tracking/
+/RELEASE_AUDIT.md
+.DS_Store
+.stubs/
+
+# Local tooling and delivery records
+/.github/agents/
+/.github/instructions/
+/.github/prompts/
+/.github/skills/
+node_modules/
+frontend/dist/
+frontend/coverage/
+backend/**/bin/
+backend/**/obj/
+TestResults/
+*.user
+*.suo
+*.tsbuildinfo
+
+# Local environments and generated test output
+**/.venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+frontend/.vitest/
+
+# Terraform working data and local inputs
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+
+# Local environment files; keep example templates shareable
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Local editor and filesystem metadata
+**/.vfsmeta/
+/.work-folder-info
+/.azure/
+/.vscode/settings.json
+
+# Office lock files
+~$*
+
+# Temporary teardown-only override written and removed by scripts/destroy-deployment.sh
+infra/terraform/zz_teardown_override.tf

@@ -1,0 +1,5 @@
+SYNTHETIC MAINTENANCE LOG
+Airframe: AIRFRAME-CP-C-003
+Engine: ENG-CP-C-001
+Scheduled maintenance: complete; no open work recorded.
+Related entries: shop visit and closed work card.

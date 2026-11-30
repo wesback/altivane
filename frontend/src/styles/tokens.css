@@ -1,0 +1,176 @@
+/*
+ * Altivane design tokens: the single source of truth for colour, type, spacing,
+ * radius, elevation and motion. Stylesheets reference these variables only.
+ * See docs/design-system.md for roles and usage.
+ */
+
+:root {
+  /* ---------- Colour: brand ---------- */
+  --av-navy: #19223f;
+  --av-navy-2: #232e52;
+  --av-navy-3: #2f3b63;
+  --av-navy-deep: #0d1222;
+  --av-green: #639a5e;
+  --av-green-strong: #3d7339;
+  --av-green-hover: #33622f;
+  --av-green-soft: #e6f0e4;
+  --av-green-line: #71b06c;
+
+  /* ---------- Colour: actors (who does the step) ---------- */
+  --av-ai: #3160c4;
+  --av-ai-soft: #e7eefb;
+  --av-human: #8f5a14;
+  --av-human-soft: #fbf1df;
+  --av-rules: #5b6478;
+  --av-rules-soft: #eceef2;
+  --av-alert: #ab3d2a;
+  --av-alert-soft: #f9e6e2;
+
+  /* ---------- Colour: surfaces, text, borders ---------- */
+  --av-page: #f7f7f8;
+  --av-surface: #ffffff;
+  --av-surface-2: #f8f9fb;
+  --av-line: #e0e3ea;
+  --av-line-strong: #c9ceda;
+  --av-line-control: #878da0;
+  --av-text: #19223f;
+  --av-text-2: #565c71;
+  --av-text-3: #646a7e;
+  --av-on-navy: #ffffff;
+  --av-on-navy-2: #b9c0d6;
+
+  /* ---------- Colour: semantic roles ---------- */
+  --av-accent: var(--av-green-strong);
+  --av-accent-hover: var(--av-green-hover);
+  --av-accent-soft: var(--av-green-soft);
+  --av-on-accent: #ffffff;
+  --av-success: var(--av-green-strong);
+  --av-success-soft: var(--av-green-soft);
+  --av-warning: var(--av-human);
+  --av-warning-soft: var(--av-human-soft);
+  --av-danger: var(--av-alert);
+  --av-danger-soft: var(--av-alert-soft);
+  --av-muted: var(--av-text-2);
+  --av-border: var(--av-line);
+  --av-focus-color: var(--av-green-strong);
+
+  /* ---------- Colour: on navy surfaces (top bar, hero, hangar stage) ---------- */
+  --av-navy-wash: rgb(255 255 255 / 7%);
+  --av-navy-wash-strong: rgb(255 255 255 / 12%);
+  --av-navy-line: rgb(255 255 255 / 16%);
+  --av-ai-on-navy: #a9c2f6;
+  --av-ai-on-navy-soft: rgb(138 172 242 / 18%);
+  --av-human-on-navy: #f0c477;
+  --av-human-on-navy-soft: rgb(224 168 74 / 18%);
+  --av-rules-on-navy: #c3c9d8;
+  --av-scrim: rgb(8 20 40 / 78%);
+  --av-scrim-strong: rgb(8 20 40 / 94%);
+
+  /* ---------- Colour: persona avatars ---------- */
+  --av-role-presenter: var(--av-navy-3);
+  --av-role-technical: #8a5716;
+  --av-role-finance: #3d7339;
+  --av-role-legal: #6a4a94;
+  --av-role-executive: #2f6a8a;
+
+  /* ---------- Colour: aircraft illustration ---------- */
+  --av-art-body: #ffffff;
+  --av-art-wing: #dfe3ec;
+  --av-art-wing-far: #c3c9d6;
+  --av-art-engine-lip: #c7cdd9;
+  --av-art-outline: var(--av-navy);
+  --av-art-shadow: rgb(25 34 63 / 10%);
+  --av-art-shadow-on-navy: rgb(0 0 0 / 25%);
+
+  /* ---------- Type ---------- */
+  --av-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Six steps. Body is --av-text-md. */
+  --av-text-xs: 0.75rem;    /* 12px: meta, labels, badges */
+  --av-text-sm: 0.8125rem;  /* 13px: secondary text, dense controls */
+  --av-text-md: 0.875rem;   /* 14px: body, buttons, inputs */
+  --av-text-lg: 1rem;       /* 16px: lede, card titles */
+  --av-text-xl: 1.25rem;    /* 20px: section and panel titles */
+  --av-text-2xl: 1.75rem;   /* 28px: page titles, KPI values */
+  /* Display is reserved for the sign-in headline and the case hero registration. */
+  --av-text-display: 2.75rem;
+  --av-weight-regular: 400;
+  --av-weight-medium: 500;
+  --av-weight-semibold: 600;
+  --av-weight-bold: 700;
+  --av-leading: 1.5;
+  --av-leading-tight: 1.2;
+
+  /* ---------- Spacing: 4px scale, with 2/6/10 half steps for dense controls ---------- */
+  --av-space-2: 2px;
+  --av-space-4: 4px;
+  --av-space-6: 6px;
+  --av-space-8: 8px;
+  --av-space-10: 10px;
+  --av-space-12: 12px;
+  --av-space-16: 16px;
+  --av-space-20: 20px;
+  --av-space-24: 24px;
+  --av-space-32: 32px;
+  --av-space-40: 40px;
+  --av-space-48: 48px;
+  --av-space-64: 64px;
+
+  /* ---------- Controls ---------- */
+  --av-control-h: 40px;
+  --av-control-h-sm: 32px;
+
+  /* ---------- Radius ---------- */
+  --av-radius-s: 6px;
+  --av-radius-m: 10px;
+  --av-radius-l: 16px;
+  --av-radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --av-shadow-1: 0 1px 2px rgb(25 34 63 / 6%);
+  --av-shadow-2: 0 1px 2px rgb(25 34 63 / 6%), 0 4px 16px rgb(25 34 63 / 6%);
+  --av-shadow-3: 0 2px 4px rgb(25 34 63 / 8%), 0 12px 32px rgb(25 34 63 / 12%);
+  --av-shadow-label: 0 6px 18px rgb(0 0 0 / 35%);
+
+  /* ---------- Motion ---------- */
+  --av-duration-fast: 150ms;
+  --av-duration: 200ms;
+  --av-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --av-green: #79b373;
+  --av-green-strong: #8cc487;
+  --av-green-hover: #4a8a45;
+  --av-green-soft: #1f3324;
+  --av-ai: #8aacf2;
+  --av-ai-soft: #1d2a48;
+  --av-human: #e0a84a;
+  --av-human-soft: #3a2c14;
+  --av-rules: #a3abbd;
+  --av-rules-soft: #2a3040;
+  --av-alert: #ec8a76;
+  --av-alert-soft: #45231d;
+  --av-page: #1b1f2b;
+  --av-surface: #1b2238;
+  --av-surface-2: #212a44;
+  --av-line: #2e3753;
+  --av-line-strong: #3d4869;
+  --av-line-control: #6f7a9c;
+  --av-text: #eef0f6;
+  --av-text-2: #b7bdd0;
+  --av-text-3: #959cb2;
+
+  /* Filled accent surfaces stay dark green so white text keeps its contrast. */
+  --av-accent: #3f7a3b;
+  --av-accent-hover: var(--av-green-hover);
+
+  --av-art-body: #e9ecf3;
+  --av-art-outline: #c9d2e8;
+
+  --av-shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --av-shadow-2: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  --av-shadow-3: 0 2px 4px rgb(0 0 0 / 35%), 0 12px 32px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}

@@ -1,0 +1,4 @@
+SYNTHETIC RECORDS INDEX
+Part: LLP-DISK-CP-A-017
+Included: installation entry.
+Not included: signed history.

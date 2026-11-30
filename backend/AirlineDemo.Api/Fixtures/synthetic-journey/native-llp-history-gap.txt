@@ -1,0 +1,3 @@
+records review for case case-001.
+Signed LLP history for LLP-DISK-SYN-001 is missing from this evidence set.
+For this synthetic scenario only, example requirement SYN-AD-LEG-014 is tagged EASA; this is not a regulatory determination.

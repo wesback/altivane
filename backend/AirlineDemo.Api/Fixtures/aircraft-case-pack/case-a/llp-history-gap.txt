@@ -1,0 +1,3 @@
+SYNTHETIC HISTORY CHECK
+Part: LLP-DISK-CP-A-017
+Status: signed life-limited-parts history record is missing from the supplied packet.

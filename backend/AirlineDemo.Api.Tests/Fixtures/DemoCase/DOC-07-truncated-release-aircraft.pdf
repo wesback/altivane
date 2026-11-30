@@ -1,0 +1,27 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 960 >>
+stream
+BT /F1 9 Tf 50 820 Td (FICTIONAL EXAMPLE - NOT A REAL RECORD) Tj ET
+BT /F2 14 Tf 50 790 Td (Aircraft maintenance record) Tj ET
+BT /F1 11 Tf 50 760 Td (Aircraft: SYN-AIR-001   Stored ID: SYN-AC-001) Tj ET
+BT /F1 11 Tf 50 742 Td (Registration: SYN-REG-DEMO-001) Tj ET
+BT /F1 11 Tf 50 724 Td (Aircraft type: fictional narrowbody) Tj ET
+BT /F1 11 Tf 50 706 Td (Operator: SYN LESSEE ALPHA   Approved station: SYN STATION ONE) Tj ET
+BT /F1 11 Tf 50 688 Td (Certifying staff: SYN STAFF ONE) Tj ET
+BT /F1 11 Tf 50 670 Td (Example maintenance: A-

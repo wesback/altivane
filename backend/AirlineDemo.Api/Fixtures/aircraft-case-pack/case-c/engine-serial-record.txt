@@ -1,0 +1,4 @@
+SYNTHETIC INSTALLATION ENTRY
+Engine: ENG-CP-C-001
+Airframe: AIRFRAME-CP-C-003
+The summary and engine index list the same identifier.

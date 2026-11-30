@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "generator": {
+    "name": "altivane-reference-documents",
+    "version": "1.1.11"
+  },
+  "notice": "Invented Altivane demonstration documents; no operational or contractual determination is made.",
+  "inputs": [
+    {
+      "name": "documents",
+      "path": "demo-data/inputs/fictional-documents-v1.json",
+      "sha256": "4dd2c80926597aac336efabf2fee46a127441e1536e466e9e002735a0061a340"
+    },
+    {
+      "name": "numericalScenario",
+      "path": "demo-data/inputs/fictional-numerical-scenario-v2.json",
+      "sha256": "16553124639b23a8c3931d0ce289231acbfe0b58510edfe1bf1a1cd1906f018e"
+    },
+    {
+      "name": "organizations",
+      "path": "demo-data/inputs/fictional-organizations-v2.json",
+      "sha256": "6f6f81162164e85ae45626917258a2b0e7648576df33a351b2f6eae821ddd2c9"
+    },
+    {
+      "name": "people",
+      "path": "demo-data/inputs/fictional-people-v1.json",
+      "sha256": "ffcb9d71313ba952d44ffc9abf4f52ef80804dd0d5ca6d742c8f4b1650845001"
+    },
+    {
+      "name": "fleet",
+      "path": "demo-data/inputs/fleet-scenario-v1.json",
+      "sha256": "b53528aad1c9787ea935d2b0b80a79ac69c5d351984045d944a3acc1a7ad660b"
+    },
+    {
+      "name": "heroSourceMap",
+      "path": "demo-data/inputs/hero-source-map-v1.json",
+      "sha256": "d119df31bfa337dfc7b96a7cfbf34c15a4714429e2828e3584e7997b2d30ab83"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "01-lease-summary.pdf",
+      "title": "Lease summary",
+      "sha256": "d194c4b1417af9c90cc5f740580e7f9249c7c716c2cf6d704fe2891fa8f307b3",
+      "bytes": 4191
+    },
+    {
+      "path": "02-utilization-report-previous-month.xlsx",
+      "title": "Utilization report - previous completed month",
+      "sha256": "ba803e57fa6d97a429c151a71852315442c50e98692b294515624e9da41e897d",
+      "bytes": 5716
+    },
+    {
+      "path": "03-reserve-statement-previous-month.pdf",
+      "title": "Reserve statement - previous completed month",
+      "sha256": "db5cbf9895df03d35d1331d14794be654ec0b271d2ad28af584608e987fa293d",
+      "bytes": 2681
+    },
+    {
+      "path": "04-llp-history.xlsx",
+      "title": "LLP back-to-birth history",
+      "sha256": "2be3b4d86d76ee56f010e522708eb6fd84bb0d68a0db781ca92780b54c559005",
+      "bytes": 8185
+    },
+    {
+      "path": "05-ad-sb-status.pdf",
+      "title": "AD and SB status",
+      "sha256": "57f6a9424a7174d6019fc28cd4da06c94db4e3ab07bbebfbf5de9670bd940e69",
+      "bytes": 2686
+    },
+    {
+      "path": "06-inspection-findings.pdf",
+      "title": "Inspection findings",
+      "sha256": "75aa6c90999b95abf307efb8620a461ef62014645781dc14c4e72d6a81ec3ee8",
+      "bytes": 2960
+    },
+    {
+      "path": "07-release-certificate-layout.pdf",
+      "title": "Release certificate layout",
+      "sha256": "8bc5e2b2eea82193f87498976e994eaabc87a70635742f7a9d4fe9e1d68c5c12",
+      "bytes": 2494
+    },
+    {
+      "path": "08-borescope-report.pdf",
+      "title": "Borescope report",
+      "sha256": "b7a40ae16cd75144d1c8f20ed83c2b912ac49a2dff871661fbd2f73144412922",
+      "bytes": 2939
+    },
+    {
+      "path": "09-injection-example-email.pdf",
+      "title": "Prompt-injection example email",
+      "sha256": "930cfb3ca73cbc7d60c36d32b60da81dbf83a81388fd47f0a70f9b09edfc0ac9",
+      "bytes": 3272
+    },
+    {
+      "path": "arrival-records/case-001/engine-identity-record.pdf",
+      "title": "SYN-FLEET-01 engine identity record",
+      "sha256": "f2d4c1613cca566a9a1793f745588de521177969fc1e8dcbe0d1683852e980d9",
+      "bytes": 2145
+    },
+    {
+      "path": "arrival-records/case-001/llp-status-sheet.pdf",
+      "title": "SYN-FLEET-01 LLP status sheet",
+      "sha256": "242f4753abe1906183fec333e88561db100a7073c4f298a0591e277cf7870298",
+      "bytes": 1905
+    },
+    {
+      "path": "arrival-records/case-001/maintenance-log-extract.pdf",
+      "title": "SYN-FLEET-01 maintenance log extract",
+      "sha256": "b24fdbdbb35b63c9649f8eacbc073b4b37cc92e5d74a814720dbed2d8894ff66",
+      "bytes": 2332
+    },
+    {
+      "path": "arrival-records/case-002/engine-identity-record.pdf",
+      "title": "SYN-REG-004 engine identity record",
+      "sha256": "1af96f526f59d8808c5ba28cd73e68ac4aab1d77ccdabcca55ac715f22364b7f",
+      "bytes": 2086
+    },
+    {
+      "path": "arrival-records/case-002/llp-status-sheet.pdf",
+      "title": "SYN-REG-004 LLP status sheet",
+      "sha256": "516ffef80b0556e2d092f64b9ac984ca53e8791e78da12e443a74f1a360542de",
+      "bytes": 1973
+    },
+    {
+      "path": "arrival-records/case-002/maintenance-log-extract.pdf",
+      "title": "SYN-REG-004 maintenance log extract",
+      "sha256": "2c9ec5239d36e938540070b86cc466034e74cdad483e4ad8a25de660fcd08a12",
+      "bytes": 2320
+    }
+  ]
+}

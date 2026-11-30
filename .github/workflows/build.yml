@@ -1,0 +1,456 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      isolated_prefix:
+        description: "Fresh deployment prefix for an isolated image build"
+        required: false
+        type: string
+      isolated_subscription_id:
+        description: "Azure subscription ID for the isolated build"
+        required: false
+        type: string
+      isolated_tenant_id:
+        description: "Azure tenant ID for the isolated build"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The checker and scans run PR-supplied code; do not leave the token in .git/config.
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # M-14: source and secret guards run before any dependency is restored or installed.
+      - name: Source restriction
+        run: |
+          set -euo pipefail
+          node backend/ci/check-sources.mjs
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          version=8.18.4
+          sha256=ba6dbb656933921c775ee5a2d1c13a91046e7952e9d919f9bac4cec61d628e7d
+          dir=$(mktemp -d)
+          curl -sSfL -o "$dir/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${version}/gitleaks_${version}_linux_x64.tar.gz"
+          echo "${sha256}  $dir/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/gitleaks.tar.gz" -C "$dir" gitleaks
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - name: Secret scan
+        run: |
+          set -euo pipefail
+          # Only tracked files are scanned. Each is copied to a neutral name (f<n>) so gitleaks' default
+          # path allowlist (which skips files such as package-lock.json) cannot hide its content.
+          # Regular files and symlinks to files are copied with their contents; directory, dangling,
+          # and gitlink entries are kept in the scan set without dereferencing them as files.
+          # `--` stops a tracked name beginning with "-" being read as an option.
+          work=$(mktemp -d)
+          scan_dir="$work/scan"
+          mkdir "$scan_dir"
+          map="$work/map.tsv"
+          : > "$map"
+          git ls-files -z > "$work/files.z"
+          n=0
+          while IFS= read -r -d '' f; do
+            n=$((n + 1))
+            if [[ -f "$f" ]]; then
+              cp -L -- "$f" "$scan_dir/f$n"
+            elif [[ -L "$f" ]]; then
+              readlink -- "$f" > "$scan_dir/f$n"
+            else
+              : > "$scan_dir/f$n"
+            fi
+            printf 'f%s\t%s\n' "$n" "$f" >> "$map"
+          done < "$work/files.z"
+          if ! gitleaks detect --no-git --source "$scan_dir" --redact --exit-code 1; then
+            echo "::error::Committed credential found by gitleaks; scanned copies mapped to tracked paths:"
+            cat "$map"
+            exit 1
+          fi
+
+      - name: Setup Terraform
+        # Backend-free Terraform checks: no Azure login, no credentials, and no backend access (init -backend=false).
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.0
+          terraform_wrapper: false
+
+      - name: Terraform mock plan checks
+        working-directory: infra/terraform
+        run: |
+          set -euo pipefail
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+          terraform test
+
+      - name: Deployment script regression tests
+        run: python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+
+      - name: Demo materials regression tests
+        run: node --test scripts/tests/demo-materials.test.mjs
+
+      - name: Restore and build .NET
+        run: |
+          dotnet restore AirlineDemo.sln
+          dotnet build AirlineDemo.sln --no-restore --configuration Release
+
+      - name: Verify Foundry evaluation fixture
+        run: |
+          set -euo pipefail
+          output="$(mktemp -d)"
+          trap 'rm -rf "$output"' EXIT
+          dotnet run --configuration Release --project backend/DemoCaseGenerator -- foundry-evaluation "$output"
+          diff -ru backend/AirlineDemo.Api.Tests/Fixtures/FoundryEvaluation/v5 "$output"
+
+      - name: Test .NET
+        # Fail a hung test within minutes and name it, instead of exhausting the job timeout.
+        run: dotnet test AirlineDemo.sln --no-build --configuration Release --blame-hang-timeout 5m --blame-hang-dump-type none
+
+      - name: Build and test React app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+          npm test -- --run
+
+      - name: Install CycloneDX tool
+        run: |
+          export PATH="$HOME/.dotnet/tools:$PATH"
+          if ! command -v dotnet-CycloneDX >/dev/null 2>&1; then
+            dotnet tool install --global CycloneDX --version 6.3.1
+          fi
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: SBOM (.NET)
+        run: |
+          mkdir -p artifacts/sbom
+          dotnet-CycloneDX AirlineDemo.sln -F Json -fn dotnet-sbom.cdx.json -o artifacts/sbom
+          test -s artifacts/sbom/dotnet-sbom.cdx.json
+
+      - name: SBOM (npm)
+        working-directory: frontend
+        run: |
+          mkdir -p ../artifacts/sbom
+          npx --yes @cyclonedx/cyclonedx-npm@4 --output-format JSON --output-file ../artifacts/sbom/npm-sbom.cdx.json
+          test -s ../artifacts/sbom/npm-sbom.cdx.json
+
+      - name: Audit (.NET)
+        run: |
+          mkdir -p artifacts/audit
+          dotnet list AirlineDemo.sln package --vulnerable --include-transitive > artifacts/audit/dotnet-vulnerable.txt
+          test -s artifacts/audit/dotnet-vulnerable.txt
+
+      - name: Audit (npm)
+        working-directory: frontend
+        run: |
+          mkdir -p ../artifacts/audit
+          npm audit --json > ../artifacts/audit/npm-audit.json || true
+          test -s ../artifacts/audit/npm-audit.json
+
+      - name: Exception validation
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const today = new Date().toISOString().slice(0, 10);
+          const file = 'docs/security/dependency-audit-exceptions.json';
+          const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (!Array.isArray(doc.exceptions)) throw new Error(file + ': exceptions must be an array');
+          const isRealDate = (s) => {
+            if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+            const d = new Date(s + 'T00:00:00Z');
+            return !isNaN(d) && d.toISOString().slice(0, 10) === s;
+          };
+          const errors = [];
+          doc.exceptions.forEach((e, i) => {
+            for (const key of ['package', 'reason', 'expires']) {
+              if (typeof e[key] !== 'string' || e[key].trim() === '') errors.push(`exception ${i}: missing ${key}`);
+            }
+            if (!isRealDate(e.expires)) {
+              errors.push(`exception ${e.package}: expires must be a real calendar date in YYYY-MM-DD form`);
+            } else if (e.expires <= today) {
+              errors.push(`exception ${e.package}: expired on ${e.expires}`);
+            }
+          });
+          if (errors.length) {
+            console.error(errors.join('\n'));
+            process.exit(1);
+          }
+          console.log(`${doc.exceptions.length} exception(s) valid`);
+          EOF
+
+      - name: Severity gate
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const today = new Date().toISOString().slice(0, 10);
+          const exceptions = JSON.parse(fs.readFileSync('docs/security/dependency-audit-exceptions.json', 'utf8')).exceptions;
+          const npm = JSON.parse(fs.readFileSync('artifacts/audit/npm-audit.json', 'utf8'));
+          if (npm.error) throw new Error('npm audit failed: ' + (npm.error.summary || npm.error.code));
+          if (!npm.metadata) throw new Error('npm audit output has no metadata');
+          const findings = [];
+          for (const [name, v] of Object.entries(npm.vulnerabilities || {})) {
+            if (v.severity === 'high' || v.severity === 'critical') findings.push({ source: 'npm', package: name, severity: v.severity });
+          }
+          const dotnetLines = fs.readFileSync('artifacts/audit/dotnet-vulnerable.txt', 'utf8').split('\n');
+          for (const line of dotnetLines) {
+            const m = line.match(/^\s*>\s+(\S+)\s+\S+\s+\S+\s+(High|Critical)\b/i);
+            if (m) findings.push({ source: 'dotnet', package: m[1], severity: m[2].toLowerCase() });
+          }
+          const blocked = findings.filter(f => !exceptions.some(e => e.package === f.package && e.expires > today));
+          if (blocked.length) {
+            for (const f of blocked) console.error(`::error::${f.source} ${f.package} has a ${f.severity} finding with no valid exception`);
+            process.exit(1);
+          }
+          console.log(`${findings.length} high/critical finding(s), all covered by valid exceptions`);
+          EOF
+
+      - name: Upload supply-chain evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: supply-chain-evidence
+          path: artifacts/
+          retention-days: 90
+          overwrite: true
+
+  publish-image:
+    needs: build-and-gate
+    # Off until the private runner, ACR and Azure variables exist: set the repo variable PUBLISH_IMAGE to 'true' to enable.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.PUBLISH_IMAGE == 'true'
+    runs-on: [self-hosted, linux, x64, private-acr]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ACR_NAME: ${{ vars.ACR_NAME }}
+      ACR_LOGIN_SERVER: ${{ vars.ACR_LOGIN_SERVER }}
+      IMAGE_REPOSITORY: ${{ vars.IMAGE_REPOSITORY }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Verify ACR resolves to a private address
+        run: |
+          python3 - <<'EOF'
+          import ipaddress, os, socket, sys
+          host = os.environ["ACR_LOGIN_SERVER"]
+          addrs = {ipaddress.ip_address(info[4][0]) for info in socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)}
+          if not addrs or any(not a.is_private for a in addrs):
+              sys.exit(f"::error::{host} does not resolve only to private addresses: {sorted(map(str, addrs))}")
+          print(f"{host} resolves only to private addresses")
+          EOF
+
+      - name: Azure login (OIDC)
+        uses: azure/login@2035af27c2cea8ff426397d10e3edb28906b51df # v2.3.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to ACR
+        run: az acr login --name "$ACR_NAME"
+
+      - name: Build and push image
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_REPOSITORY }}:${{ github.sha }}
+
+      - name: Record image digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::registry returned no valid image digest: '$DIGEST'"
+            exit 1
+          fi
+          mkdir -p artifacts/image
+          printf '%s\n' "$DIGEST" > artifacts/image/digest.txt
+
+      - name: Download supply-chain evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: supply-chain-evidence
+          path: artifacts/
+
+      - name: Add digest to supply-chain evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: supply-chain-evidence
+          path: artifacts/
+          retention-days: 90
+          overwrite: true
+
+      - name: Upload image digest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image-digest
+          path: artifacts/image/digest.txt
+          retention-days: 90
+          overwrite: true
+
+  prepare-isolated-image:
+    needs: build-and-gate
+    if: github.event_name == 'workflow_dispatch' && (inputs.isolated_prefix != '' || inputs.isolated_subscription_id != '' || inputs.isolated_tenant_id != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    outputs:
+      runner_label: ${{ steps.bindings.outputs.runner_label }}
+      build_environment: ${{ steps.bindings.outputs.build_environment }}
+      subscription_id: ${{ steps.bindings.outputs.subscription_id }}
+      tenant_id: ${{ steps.bindings.outputs.tenant_id }}
+      registry: ${{ steps.bindings.outputs.registry }}
+      commit: ${{ steps.bindings.outputs.commit }}
+    steps:
+      - name: Require main branch for isolated publication
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::isolated publication requires the main branch"
+          exit 1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify isolated workflow bindings
+        id: bindings
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISOLATED_PREFIX: ${{ inputs.isolated_prefix }}
+          ISOLATED_SUBSCRIPTION_ID: ${{ inputs.isolated_subscription_id }}
+          ISOLATED_TENANT_ID: ${{ inputs.isolated_tenant_id }}
+        run: python3 scripts/isolated-workflow.py
+
+  publish-isolated-image:
+    needs: [build-and-gate, prepare-isolated-image]
+    runs-on: [self-hosted, linux, x64, "${{ needs.prepare-isolated-image.outputs.runner_label }}"]
+    environment: ${{ needs.prepare-isolated-image.outputs.build_environment }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ACR_NAME: ${{ needs.prepare-isolated-image.outputs.registry }}
+      ACR_LOGIN_SERVER: ${{ needs.prepare-isolated-image.outputs.registry }}.azurecr.io
+      IMAGE_REPOSITORY: airline-api
+      EXPECTED_SUBSCRIPTION: ${{ needs.prepare-isolated-image.outputs.subscription_id }}
+      EXPECTED_TENANT: ${{ needs.prepare-isolated-image.outputs.tenant_id }}
+      EXPECTED_COMMIT: ${{ needs.prepare-isolated-image.outputs.commit }}
+      EXPECTED_RUNNER_LABEL: ${{ needs.prepare-isolated-image.outputs.runner_label }}
+      EXPECTED_BUILD_ENVIRONMENT: ${{ needs.prepare-isolated-image.outputs.build_environment }}
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify isolated target
+        run: |
+          set -euo pipefail
+          [[ "$AZURE_CLIENT_ID" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$ ]]
+          [[ "$GITHUB_SHA" == "$EXPECTED_COMMIT" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_COMMIT" ]]
+          python3 - <<'EOF'
+          import ipaddress, os, socket, sys
+          host = os.environ["ACR_LOGIN_SERVER"]
+          addrs = {ipaddress.ip_address(info[4][0]) for info in socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)}
+          if not addrs or any(not a.is_private for a in addrs):
+              sys.exit(f"::error::{host} does not resolve only to private addresses: {sorted(map(str, addrs))}")
+          EOF
+      - name: Azure login (isolated OIDC)
+        uses: azure/login@2035af27c2cea8ff426397d10e3edb28906b51df # v2.3.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ needs.prepare-isolated-image.outputs.tenant_id }}
+          subscription-id: ${{ needs.prepare-isolated-image.outputs.subscription_id }}
+      - name: Verify isolated Azure context and current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(az account show --query id -o tsv)" == "$EXPECTED_SUBSCRIPTION" ]]
+          [[ "$(az account show --query tenantId -o tsv)" == "$EXPECTED_TENANT" ]]
+          current="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/git/ref/heads/main" | jq -er .object.sha)"
+          [[ "$current" == "$EXPECTED_COMMIT" ]] || { echo "::error::main changed before image publication"; exit 1; }
+      - name: Log in to isolated ACR
+        run: az acr login --name "$ACR_NAME"
+      - name: Build and push isolated image
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ env.ACR_LOGIN_SERVER }}/${{ env.IMAGE_REPOSITORY }}:${{ github.sha }}
+      - name: Record isolated image digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::registry returned no valid image digest"
+            exit 1
+          fi
+          mkdir -p artifacts/image
+          printf '%s\n' "$DIGEST" > artifacts/image/digest.txt
+          jq -n --arg digest "$DIGEST" --arg commit "$EXPECTED_COMMIT" \
+            --arg subscription "$EXPECTED_SUBSCRIPTION" --arg tenant "$EXPECTED_TENANT" \
+            --arg registry "$ACR_NAME" --arg runner "$EXPECTED_RUNNER_LABEL" \
+            --arg environment "$EXPECTED_BUILD_ENVIRONMENT" \
+            '{digest:$digest, commit:$commit, subscription:$subscription, tenant:$tenant,
+              registry:$registry, runner:$runner, environment:$environment}' > artifacts/image/target.json
+      - name: Download isolated supply-chain evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: supply-chain-evidence
+          path: artifacts/
+      - name: Add isolated digest to supply-chain evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: supply-chain-evidence
+          path: artifacts/
+          retention-days: 90
+          overwrite: true
+      - name: Upload isolated image digest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: image-digest
+          path: artifacts/image/
+          retention-days: 90
+          overwrite: true

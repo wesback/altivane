@@ -1,0 +1,79 @@
+{
+  "caseId": "cp-case-b",
+  "synthetic": true,
+  "generatorReference": "synthetic-case-pack-recreated-v2",
+  "aircraftCount": 1,
+  "engineCount": 1,
+  "aircraftRegistration": {
+    "value": "SYN-CP-B-REG",
+    "synthetic": true
+  },
+  "serialNumbers": [
+    { "kind": "aircraft", "value": "SYN-CP-B-AIR-001", "synthetic": true },
+    { "kind": "engine", "value": "SYN-CP-B-ENG-001", "synthetic": true },
+    { "kind": "component", "value": "SYN-CP-B-CMP-001", "synthetic": true, "componentId": "ENG-CP-B-001" },
+    { "kind": "component", "value": "SYN-CP-B-CMP-002", "synthetic": true, "componentId": "FAN-DISK-CP-B-021" }
+  ],
+  "components": [
+    {
+      "componentId": "ENG-CP-B-001",
+      "evidenceDocumentPaths": [
+        "case-b/aircraft-summary.txt",
+        "case-b/engine-history-index.txt",
+        "case-b/engine-serial-record.txt",
+        "case-b/engine-shop-visit.txt",
+        "case-b/identity-conflict.txt"
+      ]
+    },
+    {
+      "componentId": "FAN-DISK-CP-B-021",
+      "evidenceDocumentPaths": [
+        "case-b/component-release.txt",
+        "case-b/maintenance-log.txt",
+        "case-b/records-index.txt"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "path": "case-b/aircraft-summary.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/engine-history-index.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/engine-serial-record.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/engine-shop-visit.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/maintenance-log.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/records-index.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/identity-conflict.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    },
+    {
+      "path": "case-b/component-release.txt",
+      "synthetic": true,
+      "generatorReference": "synthetic-case-pack-recreated-v2"
+    }
+  ]
+}

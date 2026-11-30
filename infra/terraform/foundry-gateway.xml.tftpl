@@ -1,0 +1,111 @@
+<policies>
+  <inbound>
+    <base />
+%{ if require_private_link ~}
+    <choose>
+      <when condition="@(context.Request.PrivateEndpointConnection == null)">
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_private_endpoint_required"}}</set-body></return-response>
+      </when>
+    </choose>
+%{ endif ~}
+    <validate-jwt header-name="Authorization" failed-validation-httpcode="401" failed-validation-error-message="gateway caller identity rejected" output-token-variable-name="caller-jwt">
+      <openid-config url="https://login.microsoftonline.com/${tenant_id}/v2.0/.well-known/openid-configuration" />
+      <audiences><audience>${audience}</audience><audience>${client_id}</audience></audiences>
+      <required-claims>
+        <claim name="oid" match="all"><value>${app_id}</value></claim>
+        <claim name="roles" match="any"><value>Gateway.Invoke</value></claim>
+      </required-claims>
+    </validate-jwt>
+    <choose>
+      <when condition='@{
+        var headers = new[] { "x-gateway-arm", "x-gateway-run", "x-gateway-package", "x-gateway-case", "x-gateway-model-configuration", "x-gateway-suite-version", "x-gateway-call-identity" };
+        return headers.Any(name => !context.Request.Headers.ContainsKey(name) || !System.Text.RegularExpressions.Regex.IsMatch(context.Request.Headers.GetValueOrDefault(name, ""), "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"));
+      }'>
+        <return-response><set-status code="400" reason="Bad Request" /><set-body>gateway correlation rejected</set-body></return-response>
+      </when>
+      <when condition='@(!new[] { ${operation_ids} }.Contains(context.Operation.Id))'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_operation_forbidden"}}</set-body></return-response>
+      </when>
+      <when condition='@(context.Request.MatchedParameters.GetValueOrDefault("project", "") != "${project_name}")'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_target_forbidden"}}</set-body></return-response>
+      </when>
+      <when condition='@{
+        if (!${runtime_ready}) { return true; }
+        var configuration = context.Request.Headers.GetValueOrDefault("x-gateway-model-configuration", "");
+        return !new string[] { ${configuration_ids} }.Contains(configuration);
+      }'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_agent_forbidden"}}</set-body></return-response>
+      </when>
+      <when condition='@{
+        if (context.Request.MatchedParameters.ContainsKey("response") && !System.Text.RegularExpressions.Regex.IsMatch(context.Request.MatchedParameters["response"], "^[A-Za-z0-9_-]{1,128}$")) { return true; }
+        return context.Request.Url.Query.Count != 0;
+      }'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_operation_forbidden"}}</set-body></return-response>
+      </when>
+      <when condition='@{
+        if (context.Operation.Id != "response_create") { return false; }
+        try {
+          var body = context.Request.Body.As<Newtonsoft.Json.Linq.JObject>(preserveContent: true);
+          if (body == null || body.Properties().Any(p => !new[] { "agent_reference", "input", "max_output_tokens", "truncation", "background", "stream", "metadata" }.Contains(p.Name))) { return true; }
+          var agent = body["agent_reference"] as Newtonsoft.Json.Linq.JObject;
+          if (agent == null || agent.Properties().Count() != 3 || (string)agent["type"] != "agent_reference") { return true; }
+          if (new[] { "type", "name", "version" }.Any(property => agent[property]?.Type != Newtonsoft.Json.Linq.JTokenType.String)) { return true; }
+          if (!(body["input"] is Newtonsoft.Json.Linq.JArray)) { return true; }
+          var metadata = body["metadata"] as Newtonsoft.Json.Linq.JObject;
+          if (metadata == null || metadata.Properties().Count() != 1 || metadata["submission_id"]?.Type != Newtonsoft.Json.Linq.JTokenType.String ||
+            !System.Text.RegularExpressions.Regex.IsMatch((string)metadata["submission_id"], "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\\z")) { return true; }
+          var name = (string)agent["name"];
+          var version = (string)agent["version"];
+          var configuration = context.Request.Headers.GetValueOrDefault("x-gateway-model-configuration", "");
+          if (!(${length(agents) == 0 ? "false" : join(" || ", agents)})) { return true; }
+          return body["max_output_tokens"]?.Type != Newtonsoft.Json.Linq.JTokenType.Integer || (int)body["max_output_tokens"] < 1 || (int)body["max_output_tokens"] > 1000
+            || (string)body["truncation"] != "disabled"
+            || body["background"]?.Type != Newtonsoft.Json.Linq.JTokenType.Boolean || (bool)body["background"]
+            || body["stream"]?.Type != Newtonsoft.Json.Linq.JTokenType.Boolean || (bool)body["stream"];
+        } catch { return true; }
+      }'>
+        <return-response><set-status code="403" reason="Forbidden" /><set-body>{"error":{"code":"gateway_agent_forbidden"}}</set-body></return-response>
+      </when>
+    </choose>
+    <choose>
+      <when condition='@(context.Operation.Id == "response_create")'>
+        <set-body>@(context.Request.Body.As<Newtonsoft.Json.Linq.JObject>().ToString(Newtonsoft.Json.Formatting.None))</set-body>
+        <llm-token-limit counter-key='@("foundry-runtime-" + ((Jwt)context.Variables["caller-jwt"]).Claims.GetValueOrDefault("oid", ""))' tokens-per-minute="${tokens_per_minute}" estimate-prompt-tokens="false" />
+        <!-- Low-cardinality dimensions only: one caller identity and at most five approved role configurations. -->
+        <llm-emit-token-metric namespace="${token_metric_namespace}">
+          <dimension name="API ID" />
+          <dimension name="Operation ID" />
+          <dimension name="Caller" value='@(((Jwt)context.Variables["caller-jwt"]).Claims.GetValueOrDefault("oid", ""))' />
+          <dimension name="Model configuration" value='@(context.Request.Headers.GetValueOrDefault("x-gateway-model-configuration", ""))' />
+        </llm-emit-token-metric>
+      </when>
+    </choose>
+    <set-variable name="gateway-deadline" value="@(DateTime.UtcNow.AddSeconds(${retry_budget_seconds}))" />
+    <set-backend-service base-url="https://${account_name}.services.ai.azure.com/api" />
+    <rewrite-uri template='@("/projects/${project_name}/openai/v1/responses" + (context.Request.MatchedParameters.ContainsKey("response") ? "/" + context.Request.MatchedParameters["response"] : ""))' copy-unmatched-params="false" />
+    <authentication-managed-identity resource="https://ai.azure.com" />
+  </inbound>
+  <backend>
+    <!-- Retry only backend rejections that were not processed (429/503), never timeouts or other 5xx.
+         The wait is the delay Foundry requested (retry-after-ms or Retry-After); without one it backs off 2, 3, 4 s.
+         A requested delay above the maximum interval, or an unreadable one, is not retried and reaches the caller.
+         The budget check assumes the maximum interval, so it holds however the wait is chosen. -->
+    <retry condition='@{
+        if (context.Response == null || (context.Response.StatusCode != 429 && context.Response.StatusCode != 503)) { return false; }
+        ${requested_wait}
+        if (requested < 0 || requested > ${retry_max_interval_seconds}) { return false; }
+        var remaining = ((DateTime)context.Variables["gateway-deadline"] - DateTime.UtcNow).TotalSeconds;
+        return remaining > ${retry_max_interval_seconds} + ${retry_min_attempt_seconds};
+      }' count="${retry_count}" interval='@{
+        if (context.Response == null) { return ${retry_max_interval_seconds}; }
+        ${requested_wait}
+        var backoff = context.Variables.GetValueOrDefault<int>("gateway-attempt", 1) + 1;
+        return (int)Math.Min(${retry_max_interval_seconds}, Math.Max(1, requested > 0 ? requested : backoff));
+      }' first-fast-retry="false">
+      <set-variable name="gateway-attempt" value='@(context.Variables.GetValueOrDefault<int>("gateway-attempt", 0) + 1)' />
+      <forward-request buffer-request-body="true" timeout='@(Math.Max(1, (int)((DateTime)context.Variables["gateway-deadline"] - DateTime.UtcNow).TotalSeconds))' />
+    </retry>
+  </backend>
+  <outbound><base /></outbound>
+  <on-error><base /></on-error>
+</policies>

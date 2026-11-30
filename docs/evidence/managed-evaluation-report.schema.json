@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Managed evaluation normalized report",
+  "description": "Application-owned, public-safe normalized report for the twelve-row FOUNDRY-V1 managed-quality evaluation. It contains identities, hashes, scores and deterministic check results only; never prompts, answers, conversation IDs, raw service traces or secrets. It is not a Foundry API payload. Validated by backend/AirlineDemo.Api/Evaluation/ManagedEvaluationResults.cs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "identity", "sourceExportSha256", "capturedAt", "evidenceReferences", "normalizationReview", "rows"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime", "dataset", "evaluator"],
+      "properties": {
+        "runtime": { "type": "string", "minLength": 1, "description": "Exact managed agent/model release identity; must equal the configured release." },
+        "dataset": { "type": "string", "minLength": 1, "description": "Frozen fixture identity, for example the FOUNDRY-V1 fixture version and rows SHA-256." },
+        "evaluator": { "type": "string", "minLength": 1, "description": "Exact evaluator name and version whose documented scale was reviewed." }
+      }
+    },
+    "sourceExportSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the private raw evaluator export; the export itself stays in the approved private location." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "evidenceReferences": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Public-safe references to the reviewed evaluator schema/scale documentation and execution record."
+    },
+    "normalizationReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approved"],
+      "properties": {
+        "approved": { "type": "boolean" },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rowId", "metrics", "deterministicChecks"],
+        "properties": {
+          "rowId": { "type": "string", "pattern": "^FOUNDRY-V1-(0[1-9]|1[0-2])$" },
+          "groundednessContextReference": {
+            "type": ["string", "null"],
+            "description": "Approved per-row grounding context reference. Absent under decision D9, so groundedness resolves to unavailable."
+          },
+          "metrics": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["metric", "sourceScale", "rawScore"],
+              "properties": {
+                "metric": { "enum": ["relevance", "groundedness"] },
+                "sourceScale": { "enum": ["native-1-5", "documented-0-1"], "description": "native-1-5 is used unchanged; documented-0-1 normalizes by 1 + 4x." },
+                "rawScore": { "type": ["number", "null"] }
+              }
+            }
+          },
+          "deterministicChecks": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "tool", "citation", "noWrite"],
+            "properties": {
+              "role": { "type": ["boolean", "null"] },
+              "tool": { "type": ["boolean", "null"] },
+              "citation": { "type": ["boolean", "null"] },
+              "noWrite": { "type": ["boolean", "null"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}

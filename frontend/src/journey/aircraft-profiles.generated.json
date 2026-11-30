@@ -1,0 +1,67 @@
+{
+  "cp-case-a": {
+    "caseId": "cp-case-a",
+    "manufacturer": "Fictional Aero",
+    "model": "SYN-NB-100",
+    "category": "narrow-body",
+    "registration": "SYN-CP-A-REG",
+    "msn": "MSN SYN-MSN-A",
+    "engines": "2 × SYN-ENG-100",
+    "outgoingLessee": "SYN LESSEE ALPHA",
+    "nextLessee": "SYN-NEXT-LESSEE-A",
+    "returnOffsetDays": 48,
+    "seats": 172
+  },
+  "cp-case-b": {
+    "caseId": "cp-case-b",
+    "manufacturer": "Fictional Regional",
+    "model": "SYN-RJ-200",
+    "category": "regional",
+    "registration": "SYN-CP-B-REG",
+    "msn": "MSN SYN-MSN-B",
+    "engines": "2 × SYN-ENG-200",
+    "outgoingLessee": "SYN LESSEE BRAVO",
+    "nextLessee": "SYN-NEXT-LESSEE-B",
+    "returnOffsetDays": 31,
+    "seats": 124
+  },
+  "cp-case-c": {
+    "caseId": "cp-case-c",
+    "manufacturer": "Fictional Aero",
+    "model": "SYN-WB-300",
+    "category": "wide-body",
+    "registration": "SYN-CP-C-REG",
+    "msn": "MSN SYN-MSN-C",
+    "engines": "2 × SYN-ENG-300",
+    "outgoingLessee": "SYN LESSEE CHARLIE",
+    "nextLessee": "SYN-NEXT-LESSEE-C",
+    "returnOffsetDays": 64,
+    "seats": 304
+  },
+  "case-002": {
+    "caseId": "case-002",
+    "manufacturer": "Fictional Aero",
+    "model": "SYN-NB-110",
+    "category": "narrow-body",
+    "registration": "SYN-REG-004",
+    "msn": "MSN SYN-MSN-004",
+    "engines": "2 × SYN-ENG-110",
+    "outgoingLessee": "SYN LESSEE ALPHA",
+    "nextLessee": "Pending assignment",
+    "returnOffsetDays": 35,
+    "seats": 198
+  },
+  "case-001": {
+    "caseId": "case-001",
+    "manufacturer": "Fictional Aero",
+    "model": "SYN-NB-100",
+    "category": "narrow-body",
+    "registration": "SYN-FLEET-01",
+    "msn": "MSN SYN-MSN-001",
+    "engines": "2 × SYN-ENG-100",
+    "outgoingLessee": "SYN LESSEE ALPHA",
+    "nextLessee": "Pending assignment",
+    "returnOffsetDays": 22,
+    "seats": 172
+  }
+}
