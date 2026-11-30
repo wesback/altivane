@@ -1,0 +1,4 @@
+SYNTHETIC ENGINE INDEX
+Engine: ENG-CP-C-001
+Airframe: AIRFRAME-CP-C-003
+The serial, shop and maintenance entries show no identity conflict.

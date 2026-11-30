@@ -1,0 +1,34 @@
+{
+  "foundry_enabled": true,
+  "foundry_connected_models_enabled": true,
+  "foundry_byom_connections_enabled": false,
+  "foundry_trace_capture_enabled": true,
+  "foundry_readback_existing_stores": false,
+  "foundry_state_profile": {
+    "cosmos_total_throughput_limit": 5000,
+    "cosmos_backup_interval_minutes": 240,
+    "cosmos_backup_retention_hours": 8,
+    "cosmos_consistency_level": "Session",
+    "search_sku": "standard",
+    "search_partitions": 1,
+    "search_replicas": 1,
+    "storage_replication_type": "LRS",
+    "blob_retention_days": 7,
+    "container_retention_days": 7,
+    "search_location": "francecentral"
+  },
+  "foundry_model_profile": {
+    "runtime": {
+      "name": "gpt-5",
+      "version": "2025-08-07",
+      "sku": "DataZoneStandard",
+      "capacity": 10
+    },
+    "judge": {
+      "name": "gpt-5",
+      "version": "2025-08-07",
+      "sku": "DataZoneStandard",
+      "capacity": 10
+    }
+  }
+}

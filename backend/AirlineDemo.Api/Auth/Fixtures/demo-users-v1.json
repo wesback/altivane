@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "users": [
+    {
+      "id": "presenter",
+      "displayName": "Transition lead",
+      "role": "presenter",
+      "caseScopes": [ "case-001", "case-002", "cp-case-a", "cp-case-b", "cp-case-c" ]
+    },
+    {
+      "id": "reviewer",
+      "displayName": "Technical reviewer",
+      "role": "technical-reviewer",
+      "caseScopes": [ "case-001", "cp-case-a", "cp-case-b", "cp-case-c" ]
+    },
+    {
+      "id": "fin-1",
+      "displayName": "Finance reviewer",
+      "role": "finance-reviewer",
+      "caseScopes": [ "case-001", "cp-case-a", "cp-case-b", "cp-case-c" ]
+    },
+    {
+      "id": "legal-1",
+      "displayName": "Legal reviewer",
+      "role": "legal-reviewer",
+      "caseScopes": [ "case-001", "cp-case-a", "cp-case-b", "cp-case-c" ]
+    },
+    {
+      "id": "exec-1",
+      "displayName": "Executive observer",
+      "role": "executive",
+      "caseScopes": [ "cp-case-a", "cp-case-b", "cp-case-c" ]
+    }
+  ]
+}

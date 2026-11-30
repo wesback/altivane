@@ -1,0 +1,309 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 6 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4313 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm (Purpose and contents ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (Open the demo catalogue in a browser. It links to 24 upload-ready PDFs \(eight per ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm (aircraft\), 28 editable HTML mockups, three scenario dossiers, four supporting ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (workshop PDFs and a printable presenter runbook. Everything is synthetic. Review ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm (these AI-assisted materials before presenting. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 586 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 572 Tm (The generator copies only the documents declared by the published case-pack ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 558 Tm (manifest. It does not import the extra adversarial text fixtures, internal ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm (assessment guidance or presentation files. Source wording is retained rather than ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 530 Tm (manufacturing missing history or resolving conflicting identifiers. Provenance ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 516 Tm (records source and generated PDF hashes. The original fixture identifiers can ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 502 Tm (differ from the scene's synthetic display identifiers; these are demo labels, not ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 488 Tm (authoritative aircraft identities. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 474 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 460 Tm (Prepare two separate rehearsals ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 446 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 432 Tm (Use the seeded hangar for a reliable, model-independent walkthrough. Use a ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 418 Tm (separate fresh store for manual PDF intake; do not mix the two evidence histories. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 404 Tm (No existing case store needs to be erased. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 390 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 376 Tm (From the repository root, start the seeded walkthrough: ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 362 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 348 Tm ([See the source guide for executable commands.] ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 334 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 320 Tm (In another terminal, run npm --prefix frontend run dev. Open the local address it ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm (prints. Unlock with your local passcode and choose Demo presenter. Keep local ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 292 Tm (passcodes and session cookies out of screenshots and handouts. Use Technical ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 278 Tm (reviewer for review actions. Only Demo presenter can reset a blocked run. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 264 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 250 Tm (For manual intake, stop that backend and start it again with a new temporary ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 236 Tm (directory, Demo__SeedJourney=false, and Demo__SeedCases=true. Keep ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 222 Tm (Demo__ArrivalJourney=false. This leaves the three cases at intake. To rehearse the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 208 Tm (preceding source-collection phase instead, follow the separate arriving-plane ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 1 of 6 ) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4319 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm (source journey, then complete arrival before uploading records. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (Land the business point in 110 seconds ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (1. At 0-20 seconds, say: "A return delay ties up an aircraft. The decision is not ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm (whether an AI can summarise a file, but whether a reviewer can trust the next ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 586 Tm (action. These three aircraft show missing evidence, contradictory evidence and ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 572 Tm (temporarily unavailable evidence." 2. At 20-50 seconds, select the SYN-NB-100, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 558 Tm (open the disk and show the missing signed history witness. Say: "An installation ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm (record is not a continuous life history." 3. At 50-80 seconds, select the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 530 Tm (SYN-RJ-200 and compare the installation record with shop paperwork. Say: "The ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 516 Tm (records disagree. We escalate rather than choose the serial that makes the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 502 Tm (dashboard green." 4. At 80-100 seconds, select the SYN-WB-300. Show its blocked ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 488 Tm (evidence state and the completed work card in the scenario handout. Say: ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 474 Tm ("Unreadable does not mean undone." 5. At 100-110 seconds, conclude: "The ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 460 Tm (recommendation is evidence-linked human review, not autonomous release." Leave the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 446 Tm (deeper walkthrough for questions. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 432 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 418 Tm (This is a rehearsal target, not a measured delivery result. Time an actual run. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 404 Tm (Seeded findings and prior reviewer decisions are simulated, not evidence that a ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 390 Tm (model ran live. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 376 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 362 Tm (Three hangar stories ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 348 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 334 Tm (| Aircraft | Select and inspect | Discussion and seeded handoff | ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 320 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm (| SYN-NB-100, Case A | Engine, then disk LLP-DISK-CP-A-017; installation, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 292 Tm (history-gap and index records | Missing signed history; request it rather than ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 278 Tm (invent life remaining. Simulated technical and finance decisions leave legal next. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 264 Tm (| ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 250 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 236 Tm (| SYN-RJ-200, Case B | Engine; serial record, shop visit and identity-conflict ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 222 Tm (record | ENG-CP-B-001 conflicts with ENG-CP-B-009. Neither wins by default. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 208 Tm (Simulated technical review leaves finance next. | ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 2 of 6 ) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4640 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm (| SYN-WB-300, Case C | Landing gear's blocked evidence state; inspect completed ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (work in the separate handout | The fixture describes completed work; a simulated ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm (package-level processing block still requires technical review. Presenter reset ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (starts another blocked run. | ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 586 Tm (Use the data-rack dossiers and "Guide me to" controls to navigate between ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 572 Tm (aircraft, or select an aircraft from Case status. Open journey for the same case ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 558 Tm (to show the next role's work. Inspect document, page and basis-version witnesses ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm (rather than relying on aircraft colour. The scenario descriptions are fixed ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 530 Tm (fixture context; current server status and evidence remain authoritative after ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 516 Tm (changes. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 502 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 488 Tm (Accepting a technical finding means accepting the review outcome, not certifying ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 474 Tm (airworthiness or resolving the underlying records gap. Finance approval does not ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 460 Tm (resolve an identity conflict. A legal decision is not a regulator's release. No ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 446 Tm (mock signatures or external delivery receipts are supplied. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 432 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 418 Tm (Manual PDF intake ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 404 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 390 Tm (1. In the fresh intake rehearsal, sign in as Demo presenter and open Case A's ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 376 Tm (journey. At Records package intake, select the eight PDFs in uploads/case-a. Use ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 362 Tm (the file picker, not the built-in "Send demo records package" shortcut, when ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 348 Tm (demonstrating these files. 2. Submit once and inspect the package receipt. All ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 334 Tm (eight PDFs should be accepted by parsing. This means the files can be read, not ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 320 Tm (that the aircraft is ready. The intake limit is 12 documents, 10 MiB per document ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm (and 50 MiB per package. 3. Inspect the investigation separately. A configured, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 292 Tm (approved model gateway is required for a live AI run. If it is unavailable or ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 278 Tm (refused, disclose that result; do not describe the seeded walkthrough as a live ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 264 Tm (model fallback. 4. Switch to Technical reviewer for permitted review actions. Read ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 250 Tm (the actual result and decide with a reason; do not promise a particular model ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 236 Tm (wording. 5. Repeat with the eight PDFs in the Case B or Case C folder, only on ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 222 Tm (that case. Do not select all 24 at once. Do not upload dossiers, the runbook or ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 208 Tm (workshop mockups. The dossier is a reading aid, not a replacement for eight ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 3 of 6 ) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4437 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm (citations. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (PDF intake does not republish the immutable case-pack text evidence displayed in ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm (the hangar. The PDF filenames and evidence basis belong to the separate intake ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (flow. Uploading these copies is not expected to replace hangar witnesses or to ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm (heal a blocked-variant reset. Repeating identical bytes within a running host ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 586 Tm (reuses the package receipt rather than proving a new investigation occurred. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 572 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 558 Tm (Failure and recovery rehearsal ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 530 Tm (As Demo presenter, select Case C and use Reset blocked variant if the server ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 516 Tm (permits it. Confirm the prompt. Inspect the selected run, processing state, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 502 Tm (missing usable witnesses and the older-history indicator. A reset begins a new ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 488 Tm (blocked run; it is not a "repair PDF" command and does not erase the old run. Do ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 474 Tm (not claim the readable Case C handout itself causes a parser failure. The seeded ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 460 Tm (block suppresses usable witnesses for the whole package. Inspect the readable work ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 446 Tm (card in the separate dossier or manual-intake rehearsal, not as accepted evidence ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 432 Tm (in the blocked hangar run. Technical reviewers cannot reset. The indicator ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 418 Tm (confirms history is retained; the hangar archive reader is not wired in this demo. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 404 Tm (Use the case journey's activity trail for prior events rather than promising an ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 390 Tm (archive drill-through from the hangar button. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 376 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 362 Tm (If you see a stale-revision refusal, refresh and re-read server state before ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 348 Tm (making another decision. If the result is uncertain, reconcile state before ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 334 Tm (claiming success. To return to the original seeded presentation, restart with ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 320 Tm (another fresh store rather than modifying or deleting existing work. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 292 Tm (For a graphics failure, use the built-in non-3D data room. Show the same case ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 278 Tm (status and evidence links. Do not spend the executive segment debugging WebGL. For ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 264 Tm (a model outage, keep the parsed receipt and refusal visible, then explicitly ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 250 Tm (switch to the separate simulated hangar walkthrough. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 236 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 222 Tm (Supporting mock documents ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 208 Tm ( ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 4 of 6 ) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 4537 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm (The editable HTML versions work offline. Edit in the browser, then Print / Save as ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm (PDF to retain your changes. Browser edits are not persisted to the original HTML, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (not imported by the application, and not reflected in the generated PDF. The ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm (generated PDFs are static, text-only documents without form fields, annotations, ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (attachments, JavaScript or remote assets. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 586 Tm (- Use the records request to explain why the missing signed LLP history needs a ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 572 Tm (follow-up. It is a draft, not proof of a sent notice. - Use the reserve worksheet ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 558 Tm (to discuss a EUR 1,370 discrepancy from illustrative inputs: 212 hours x EUR 130 = ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 544 Tm (EUR 27,560, less EUR 26,190 reported. Show actual pinned source values on the live ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 530 Tm (finance screen; these are not those values. - Use the transition decision briefing ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 516 Tm (to compare release-without-evidence, blanket delay and targeted review. Its ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 502 Tm (illustrative EUR 28,800 exposure is 4 days x EUR 7,200 per day, not measured ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 488 Tm (savings or a production forecast. - Fill in the handover checklist during ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 474 Tm (rehearsal. An unchecked or prewritten checklist is not execution evidence. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 460 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 446 Tm (Evidence to bring to the deeper discussion ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 432 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 418 Tm (Show documented contracts, failure boundaries and rejected design alternatives. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 404 Tm (Use the actual server audit for role handoffs and idempotent commands. Bring dated ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 390 Tm (evaluation results with quality, latency, cost, failure cases and model ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 376 Tm (configuration; a test harness's existence alone is not a measured result. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 362 Tm (Distinguish bounded investigation from scripted seeding and human approval. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 348 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 334 Tm (State the scope limits proactively: this kit does not prove live sanctions or ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 320 Tm (credit monitoring, partner-agent negotiation, regulatory filings, realised ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 306 Tm (transition savings or operational airworthiness release. The material supports a ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 292 Tm (walkthrough, not a compliance opinion or a claim that the full business case has ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 278 Tm (been implemented. Agree the next pilot, success measures, owners and stop ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 264 Tm (conditions with the audience. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 250 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 236 Tm (Regenerate and validate ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 222 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 208 Tm ([See the source guide for executable commands.] ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 5 of 6 ) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 1203 >>
+stream
+0.13 0.34 0.30 rg 0 812 595 30 re f
+1 1 1 rg BT /F1 10 Tf 1 0 0 1 42 822 Tm (ALTIVANE  |  SYNTHETIC DEMO ) Tj ET
+0.11 0.20 0.22 rg BT /F1 19 Tf 1 0 0 1 42 780 Tm (Return-readiness demo runbook ) Tj ET
+0.23 0.30 0.31 rg BT /F2 10 Tf 1 0 0 1 42 720 Tm (Public-safe rehearsal guide | Synthetic demonstration only ) Tj ET
+0.73 0.82 0.78 RG 42 691 m 553 691 l S
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 670 Tm ( ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 656 Tm (The generator requires only Node's standard library. Run it after editing the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 642 Tm (source fixtures, scenario definitions or this guide, then run --check. The ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 628 Tm (generated kit is versioned for reuse; changing fixture content still requires the ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 614 Tm (existing case-pack version and hash validation process. ) Tj ET
+0.11 0.20 0.22 rg BT /F2 10 Tf 1 0 0 1 42 600 Tm ( ) Tj ET
+0.73 0.82 0.78 RG 42 69 m 553 69 l S
+0.13 0.34 0.30 rg BT /F1 9 Tf 1 0 0 1 42 48 Tm (SYNTHETIC DEMO / NOT AN OPERATIONAL RECORD ) Tj ET
+0.23 0.30 0.31 rg BT /F2 9 Tf 1 0 0 1 450 48 Tm (Page 6 of 6 ) Tj ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000223 00000 n 
+0000000291 00000 n 
+0000000427 00000 n 
+0000004791 00000 n 
+0000004927 00000 n 
+0000009297 00000 n 
+0000009434 00000 n 
+0000014126 00000 n 
+0000014264 00000 n 
+0000018753 00000 n 
+0000018891 00000 n 
+0000023480 00000 n 
+0000023618 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+24873
+%%EOF

@@ -1,0 +1,3 @@
+SYNTHETIC INSTALLATION LOG
+Engine: ENG-CP-B-001
+Aircraft label: SYN-CP-B-REG

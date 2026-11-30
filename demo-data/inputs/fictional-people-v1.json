@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "people": [
+    {
+      "personId": "SYN-PERSON-001",
+      "displayName": "SYN PERSON 001",
+      "role": "Maintenance planner",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-001"
+    },
+    {
+      "personId": "SYN-PERSON-002",
+      "displayName": "SYN PERSON 002",
+      "role": "Records specialist",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-002"
+    },
+    {
+      "personId": "SYN-PERSON-003",
+      "displayName": "SYN PERSON 003",
+      "role": "Finance controller",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-003"
+    },
+    {
+      "personId": "SYN-PERSON-004",
+      "displayName": "SYN PERSON 004",
+      "role": "Contracts manager",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-004"
+    },
+    {
+      "personId": "SYN-PERSON-005",
+      "displayName": "SYN PERSON 005",
+      "role": "Lessor representative",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-005"
+    },
+    {
+      "personId": "SYN-PERSON-006",
+      "displayName": "SYN PERSON 006",
+      "role": "Independent reviewer",
+      "fictionalLicenceReference": "DEMO-NOT-A-LICENCE-006"
+    }
+  ]
+}

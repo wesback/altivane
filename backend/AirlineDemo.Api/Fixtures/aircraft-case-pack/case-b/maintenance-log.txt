@@ -1,0 +1,3 @@
+SYNTHETIC MAINTENANCE LOG
+Aircraft label: SYN-CP-B-REG
+Entry {{DATE:-P36D}}: routine work and fan-disk inspection.

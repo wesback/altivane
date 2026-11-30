@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AirlineDemo.Api/AirlineDemo.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fixtures/FoundryEvaluation/source.json"
+                      LogicalName="DemoCaseGenerator.FoundryEvaluation.source.json" />
+    <EmbeddedResource Include="../../config/model-manifest.json"
+                      LogicalName="DemoCaseGenerator.FoundryEvaluation.model-manifest.json" />
+  </ItemGroup>
+</Project>

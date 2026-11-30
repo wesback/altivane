@@ -1,0 +1,12 @@
+{
+  "fixtureVersion": 1,
+  "casesSha256": "c179a5475a72b2ec4d8f53081d0631aaff9c6b8fa1b75f2b9dca520d427cc70a",
+  "supervisorVersion": "1",
+  "supervisorConfigurationSha256": "4e93e6143500dfaaa814e238eac6796723a441d3832ea6ac139172b8023ee8d3",
+  "modelDeployment": "local-fake/runtime",
+  "modelName": "deterministic-supervisor",
+  "modelVersion": "1",
+  "modelConfigurationSha256": "705aa58377382f912f19f9367a48d29c355a28a24e5c05bfe90c16f6aa65110d",
+  "evaluationKind": "deterministic-local-contract",
+  "liveEvidence": false
+}

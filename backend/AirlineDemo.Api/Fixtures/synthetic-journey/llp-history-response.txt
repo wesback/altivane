@@ -1,0 +1,3 @@
+records response for case case-001.
+Signed life-limited-parts history for LLP-DISK-SYN-001: reference SYN-RESPONSE-ALT-001.
+This records response is not independent technical acceptance or airworthiness certification.

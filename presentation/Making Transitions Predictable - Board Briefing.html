@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aircraft return readiness: synthetic demonstrator</title>
+  <style>
+    :root { font-family: "Segoe UI", Arial, sans-serif; color: #102b46; background: #eaf0f3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 76rem; margin: auto; padding: 2rem; }
+    .notice { font-weight: 600; color: #145839; }
+    .slide { min-height: 65vh; padding: clamp(2rem, 5vw, 5rem); background: white; border-radius: 1rem; box-shadow: 0 0.3rem 1.5rem #102b461a; }
+    h1, h2 { line-height: 1.1; max-width: 20ch; }
+    h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+    p, li { font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.5; max-width: 55rem; }
+    li { margin: 0.6rem 0; }
+    .eyebrow { color: #145839; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+    button { font: inherit; padding: 0.7rem 1rem; border: 1px solid #102b46; border-radius: 0.4rem; background: white; color: #102b46; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button:focus-visible { outline: 3px solid #178f56; outline-offset: 3px; }
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .slide, .slide[hidden] { display: block; min-height: 0; box-shadow: none; break-after: page; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="notice">Synthetic demonstrator. No customer data or measured customer outcomes.</p>
+    <section class="slide" aria-labelledby="slide-1">
+      <p class="eyebrow">Altivane | Overview</p>
+      <h1 id="slide-1">Making aircraft returns easier to review</h1>
+      <p>A demonstration of governed evidence collection, deterministic checks and human decisions.</p>
+    </section>
+    <section class="slide" aria-labelledby="slide-2" hidden>
+      <p class="eyebrow">The problem to explore</p>
+      <h2 id="slide-2">A return depends on evidence from several teams</h2>
+      <ul>
+        <li>Records, maintenance, finance and contracts may each have incomplete or conflicting information.</li>
+        <li>Reviewers need to see the basis for a decision and understand what remains blocked.</li>
+        <li>This fictional scenario is a conversation aid, not a description of a customer's process.</li>
+      </ul>
+    </section>
+    <section class="slide" aria-labelledby="slide-3" hidden>
+      <p class="eyebrow">The demonstrator</p>
+      <h2 id="slide-3">Collect, investigate, review</h2>
+      <ul>
+        <li>Five fixture-backed source systems provide synthetic, case-scoped records.</li>
+        <li>The API applies access controls, records evidence and evaluates deterministic rules.</li>
+        <li>Technical, finance and legal reviewers inspect the current basis before a simulated release.</li>
+      </ul>
+    </section>
+    <section class="slide" aria-labelledby="slide-4" hidden>
+      <p class="eyebrow">AI and accountability</p>
+      <h2 id="slide-4">Advice does not replace a decision</h2>
+      <ul>
+        <li>When configured, managed specialists receive bounded evidence and return advisory findings.</li>
+        <li>The API validates outputs; reviewers remain accountable for decisions.</li>
+        <li>Local rules and tests do not establish live model quality, safety or connectivity.</li>
+      </ul>
+    </section>
+    <section class="slide" aria-labelledby="slide-5" hidden>
+      <p class="eyebrow">Simulation boundaries</p>
+      <h2 id="slide-5">Nothing is issued, booked or certified</h2>
+      <ul>
+        <li>Partner messages, notices and invoices are simulated, not sent or issued.</li>
+        <li>Slot recommendations do not book capacity or dispatch an aircraft.</li>
+        <li>The demonstration makes no airworthiness, sanctions or customer approval decision.</li>
+      </ul>
+    </section>
+    <section class="slide" aria-labelledby="slide-6" hidden>
+      <p class="eyebrow">Value and evidence</p>
+      <h2 id="slide-6">Explore assumptions before claiming value</h2>
+      <p>The application includes an editable calculator using invented scenario inputs. Its outputs are illustrations, not forecasts, targets or measured savings.</p>
+      <p>Any actual value assessment needs an agreed baseline, evidence, an accountable owner and a separately authorized evaluation.</p>
+    </section>
+    <section class="slide" aria-labelledby="slide-7" hidden>
+      <p class="eyebrow">Next step</p>
+      <h2 id="slide-7">Choose one handoff to investigate</h2>
+      <ul>
+        <li>Identify the evidence, teams and decision owners for that handoff.</li>
+        <li>Agree security, data-handling and evaluation requirements before any integration.</li>
+        <li>Use synthetic data for this demonstration; do not infer production readiness from it.</li>
+      </ul>
+    </section>
+    <nav aria-label="Presentation controls">
+      <button id="previous" type="button">Previous</button>
+      <button id="next" type="button">Next</button>
+      <span id="position" role="status" aria-live="polite"></span>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const previous = document.getElementById('previous');
+      const next = document.getElementById('next');
+      const position = document.getElementById('position');
+      let current = 0;
+      function show(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => { slide.hidden = i !== current; });
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        position.textContent = `Slide ${current + 1} of ${slides.length}`;
+      }
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') show(current + 1);
+        if (event.key === 'ArrowLeft') show(current - 1);
+      });
+      show(0);
+    })();
+  </script>
+</body>
+</html>

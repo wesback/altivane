@@ -1,0 +1,4 @@
+SYNTHETIC SHOP ENTRY
+Engine: ENG-CP-C-001
+Status: returned to service after inspection.
+Shop findings: none unresolved.

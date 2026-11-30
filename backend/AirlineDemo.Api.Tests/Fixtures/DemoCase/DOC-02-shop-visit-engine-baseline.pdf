@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 686 >>
+stream
+BT /F1 9 Tf 50 820 Td (FICTIONAL EXAMPLE - NOT A REAL RECORD) Tj ET
+BT /F2 14 Tf 50 790 Td (Engine visit record) Tj ET
+BT /F1 11 Tf 50 760 Td (Engine ESN: EN-SYN-4163   Model: SYN-ENG-DEMO-A) Tj ET
+BT /F1 11 Tf 50 742 Td (Aircraft: SYN-AIR-001   Position: 1) Tj ET
+BT /F1 11 Tf 50 724 Td (Visit reference: SYN-SV-042   Relative date: intake -P51D) Tj ET
+BT /F1 11 Tf 50 706 Td (Time since new: 16380 h   Cycles since new: 8120) Tj ET
+BT /F1 11 Tf 50 688 Td (Since overhaul: 3180 hours and 1540 cycles) Tj ET
+BT /F1 11 Tf 50 670 Td (Sample review: no listed life-limited part exceeds its limit.) Tj ET
+BT /F1 11 Tf 50 652 Td (Sample release statement: engine released to service.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1132
+%%EOF

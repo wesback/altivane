@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "notice": "Invented agent reference data for a synthetic demo; values are not operational or financial evidence.",
+  "asOfDate": "P0D",
+  "recordsResponseDays": 9,
+  "paymentGraceDays": 4,
+  "cases": [
+    {
+      "caseId": "cp-case-a",
+      "sourceCaseId": "case-a",
+      "aircraft": "SYN-CP-A-REG",
+      "category": "narrow-body",
+      "lesseeId": "SYN-LESSEE-A",
+      "leaseId": "SYN-LEASE-A",
+      "returnDate": "+P48D",
+      "currentLocation": "SYN-BASE-NORTH",
+      "redeliveryLocation": "SYN-HUB-WEST",
+      "holdoverCostPerDay": 8500,
+      "holdoverCurrency": "USD",
+      "lesseeUtilisationReport": {
+        "reportId": "SYN-REPORT-A-PRIOR",
+        "period": "MONTH:-1",
+        "hours": 168.0,
+        "cycles": 83
+      },
+      "returnConditions": [
+        {
+          "id": "RC-LLP",
+          "text": "Review the supplied part-history evidence for gaps.",
+          "standardRef": "SYN-RETURN-01",
+          "scopeNote": "A missing record remains unresolved in this scenario."
+        },
+        {
+          "id": "RC-ID",
+          "text": "Compare the engine identity records in the return packet.",
+          "standardRef": "SYN-RETURN-02",
+          "scopeNote": "A mismatch needs a reviewer decision."
+        },
+        {
+          "id": "RC-AD",
+          "text": "Review the directive-status record included in the packet.",
+          "standardRef": "SYN-RETURN-03",
+          "scopeNote": "This example does not establish regulatory applicability."
+        },
+        {
+          "id": "RC-WP",
+          "text": "Review outstanding tasks in the return work package.",
+          "standardRef": "SYN-RETURN-04",
+          "scopeNote": "Open tasks remain visible for a human reviewer."
+        },
+        {
+          "id": "RC-PAY",
+          "text": "Review the reserve ledger for the reporting period.",
+          "standardRef": "SYN-RETURN-05",
+          "scopeNote": "Amounts and approvals are simulated."
+        }
+      ],
+      "manufacturer": "Fictional Aero",
+      "model": "SYN-NB-100",
+      "msn": "MSN SYN-MSN-A",
+      "engines": "2 × SYN-ENG-100",
+      "nextLessee": "SYN-NEXT-LESSEE-A",
+      "seats": 172,
+      "recoveryContext": {
+        "transitionType": "scheduled-redelivery",
+        "noticeStatus": "scheduled-return",
+        "offLeaseStorageDays": 0,
+        "calendarTasksDueInStorage": false,
+        "thirdPartyLiensToClear": [],
+        "cabinReconfigurationDays": 0,
+        "engineShopVisitDays": 0
+      }
+    },
+    {
+      "caseId": "cp-case-b",
+      "sourceCaseId": "case-b",
+      "aircraft": "SYN-CP-B-REG",
+      "category": "regional",
+      "lesseeId": "SYN-LESSEE-B",
+      "leaseId": "SYN-LEASE-B",
+      "returnDate": "+P31D",
+      "currentLocation": "SYN-BASE-EAST",
+      "redeliveryLocation": "SYN-HUB-WEST",
+      "holdoverCostPerDay": 6700,
+      "holdoverCurrency": "USD",
+      "lesseeUtilisationReport": {
+        "reportId": "SYN-REPORT-B-PRIOR",
+        "period": "MONTH:-1",
+        "hours": 176.5,
+        "cycles": 88
+      },
+      "returnConditions": [
+        {
+          "id": "RC-LLP",
+          "text": "Review the supplied part-history evidence for gaps.",
+          "standardRef": "SYN-RETURN-01",
+          "scopeNote": "A missing record remains unresolved in this scenario."
+        },
+        {
+          "id": "RC-ID",
+          "text": "Compare the engine identity records in the return packet.",
+          "standardRef": "SYN-RETURN-02",
+          "scopeNote": "A mismatch needs a reviewer decision."
+        },
+        {
+          "id": "RC-AD",
+          "text": "Review the directive-status record included in the packet.",
+          "standardRef": "SYN-RETURN-03",
+          "scopeNote": "This example does not establish regulatory applicability."
+        },
+        {
+          "id": "RC-WP",
+          "text": "Review outstanding tasks in the return work package.",
+          "standardRef": "SYN-RETURN-04",
+          "scopeNote": "Open tasks remain visible for a human reviewer."
+        },
+        {
+          "id": "RC-PAY",
+          "text": "Review the reserve ledger for the reporting period.",
+          "standardRef": "SYN-RETURN-05",
+          "scopeNote": "Amounts and approvals are simulated."
+        }
+      ],
+      "manufacturer": "Fictional Regional",
+      "model": "SYN-RJ-200",
+      "msn": "MSN SYN-MSN-B",
+      "engines": "2 × SYN-ENG-200",
+      "nextLessee": "SYN-NEXT-LESSEE-B",
+      "seats": 124,
+      "recoveryContext": {
+        "transitionType": "early-termination-recovery",
+        "noticeStatus": "contested-by-lessee",
+        "offLeaseStorageDays": 12,
+        "calendarTasksDueInStorage": true,
+        "thirdPartyLiensToClear": [
+          "SYN-CHARGE-REC-01",
+          "SYN-FEE-REC-02"
+        ],
+        "cabinReconfigurationDays": 0,
+        "engineShopVisitDays": 0
+      }
+    },
+    {
+      "caseId": "cp-case-c",
+      "sourceCaseId": "case-c",
+      "aircraft": "SYN-CP-C-REG",
+      "category": "wide-body",
+      "lesseeId": "SYN-LESSEE-C",
+      "leaseId": "SYN-LEASE-C",
+      "returnDate": "+P64D",
+      "currentLocation": "SYN-BASE-SOUTH",
+      "redeliveryLocation": "SYN-HUB-SOUTH",
+      "holdoverCostPerDay": 18500,
+      "holdoverCurrency": "USD",
+      "lesseeUtilisationReport": {
+        "reportId": "SYN-REPORT-C-PRIOR",
+        "period": "MONTH:-1",
+        "hours": 159.0,
+        "cycles": 75
+      },
+      "returnConditions": [
+        {
+          "id": "RC-LLP",
+          "text": "Review the supplied part-history evidence for gaps.",
+          "standardRef": "SYN-RETURN-01",
+          "scopeNote": "A missing record remains unresolved in this scenario."
+        },
+        {
+          "id": "RC-ID",
+          "text": "Compare the engine identity records in the return packet.",
+          "standardRef": "SYN-RETURN-02",
+          "scopeNote": "A mismatch needs a reviewer decision."
+        },
+        {
+          "id": "RC-AD",
+          "text": "Review the directive-status record included in the packet.",
+          "standardRef": "SYN-RETURN-03",
+          "scopeNote": "This example does not establish regulatory applicability."
+        },
+        {
+          "id": "RC-WP",
+          "text": "Review outstanding tasks in the return work package.",
+          "standardRef": "SYN-RETURN-04",
+          "scopeNote": "Open tasks remain visible for a human reviewer."
+        },
+        {
+          "id": "RC-PAY",
+          "text": "Review the reserve ledger for the reporting period.",
+          "standardRef": "SYN-RETURN-05",
+          "scopeNote": "Amounts and approvals are simulated."
+        }
+      ],
+      "manufacturer": "Fictional Aero",
+      "model": "SYN-WB-300",
+      "msn": "MSN SYN-MSN-C",
+      "engines": "2 × SYN-ENG-300",
+      "nextLessee": "SYN-NEXT-LESSEE-C",
+      "seats": 304,
+      "recoveryContext": {
+        "transitionType": "scheduled-redelivery",
+        "noticeStatus": "scheduled-return",
+        "offLeaseStorageDays": 0,
+        "calendarTasksDueInStorage": false,
+        "thirdPartyLiensToClear": [],
+        "cabinReconfigurationDays": 16,
+        "cabinNote": "Example estimate for cabin and onboard entertainment changes",
+        "engineShopVisitDays": 42
+      }
+    },
+    {
+      "caseId": "case-002",
+      "sourceCaseId": "case-002",
+      "aircraft": "SYN-REG-004",
+      "category": "narrow-body",
+      "lesseeId": "SYN-LESSEE-A",
+      "leaseId": "SYN-LEASE-002",
+      "returnDate": "+P35D",
+      "currentLocation": "SYN-BASE-NORTH",
+      "redeliveryLocation": "SYN-HUB-WEST",
+      "holdoverCostPerDay": 10400,
+      "holdoverCurrency": "USD",
+      "lesseeUtilisationReport": {
+        "reportId": "SYN-REPORT-A-PRIOR",
+        "period": "MONTH:-1",
+        "hours": 168.0,
+        "cycles": 83
+      },
+      "returnConditions": [
+        {
+          "id": "RC-LLP",
+          "text": "Review the supplied part-history evidence for gaps.",
+          "standardRef": "SYN-RETURN-01",
+          "scopeNote": "A missing record remains unresolved in this scenario."
+        },
+        {
+          "id": "RC-ID",
+          "text": "Compare the engine identity records in the return packet.",
+          "standardRef": "SYN-RETURN-02",
+          "scopeNote": "A mismatch needs a reviewer decision."
+        },
+        {
+          "id": "RC-AD",
+          "text": "Review the directive-status record included in the packet.",
+          "standardRef": "SYN-RETURN-03",
+          "scopeNote": "This example does not establish regulatory applicability."
+        },
+        {
+          "id": "RC-WP",
+          "text": "Review outstanding tasks in the return work package.",
+          "standardRef": "SYN-RETURN-04",
+          "scopeNote": "Open tasks remain visible for a human reviewer."
+        },
+        {
+          "id": "RC-PAY",
+          "text": "Review the reserve ledger for the reporting period.",
+          "standardRef": "SYN-RETURN-05",
+          "scopeNote": "Amounts and approvals are simulated."
+        }
+      ],
+      "manufacturer": "Fictional Aero",
+      "model": "SYN-NB-110",
+      "msn": "MSN SYN-MSN-004",
+      "engines": "2 × SYN-ENG-110",
+      "nextLessee": "Pending assignment",
+      "seats": 198
+    }
+  ],
+  "lessees": [
+    {
+      "lesseeId": "SYN-LESSEE-A",
+      "name": "SYN LESSEE ALPHA",
+      "jurisdiction": "SYN-NORTHLAND",
+      "owners": [
+        "SYN OWNER A"
+      ],
+      "credit": {
+        "daysPastDueAvg": 2,
+        "liquidityMonths": 11.0,
+        "netLeverage": 2.1,
+        "paymentIncidents12m": 0,
+        "utilisationTrendPct": 3.0
+      }
+    },
+    {
+      "lesseeId": "SYN-LESSEE-B",
+      "name": "SYN LESSEE BRAVO",
+      "jurisdiction": "SYN-EASTMARK",
+      "owners": [
+        "SYN OWNER B LIMITED",
+        "SYN OWNER D"
+      ],
+      "credit": {
+        "daysPastDueAvg": 20,
+        "liquidityMonths": 3.0,
+        "netLeverage": 5.2,
+        "paymentIncidents12m": 2,
+        "utilisationTrendPct": -8.0
+      }
+    },
+    {
+      "lesseeId": "SYN-LESSEE-C",
+      "name": "SYN LESSEE CHARLIE",
+      "jurisdiction": "SYN-SOUTHREACH",
+      "owners": [
+        "SYN OWNER C"
+      ],
+      "credit": {
+        "daysPastDueAvg": 0,
+        "liquidityMonths": 12.0,
+        "netLeverage": 1.6,
+        "paymentIncidents12m": 0,
+        "utilisationTrendPct": 3.0
+      }
+    }
+  ],
+  "sanctionsWatchlist": {
+    "provider": "Synthetic consolidated watchlist feed",
+    "versions": [
+      {
+        "version": 1,
+        "publishedOn": "-P12D",
+        "entries": [
+          {
+            "entryId": "SYN-SL-001",
+            "name": "SYN WATCHLIST ONE",
+            "program": "SYN-PROGRAM-1",
+            "regime": "US"
+          },
+          {
+            "entryId": "SYN-SL-007",
+            "name": "SYN WATCHLIST TWO",
+            "program": "SYN-PROGRAM-1",
+            "regime": "UK"
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "publishedOn": "+P2D",
+        "entries": [
+          {
+            "entryId": "SYN-SL-001",
+            "name": "SYN WATCHLIST ONE",
+            "program": "SYN-PROGRAM-1",
+            "regime": "US"
+          },
+          {
+            "entryId": "SYN-SL-007",
+            "name": "SYN WATCHLIST TWO",
+            "program": "SYN-PROGRAM-1",
+            "regime": "UK"
+          },
+          {
+            "entryId": "SYN-SL-014",
+            "name": "SYN OWNER B LTD",
+            "program": "SYN-PROGRAM-2",
+            "regime": "EU"
+          }
+        ]
+      }
+    ]
+  },
+  "riskScorecard": {
+    "label": "Invented, uncalibrated logistic scorecard",
+    "intercept": -5.8,
+    "daysPastDueAvg": 0.05,
+    "inverseLiquidityMonths": 1.8,
+    "netLeverage": 0.2,
+    "paymentIncidents12m": 0.35,
+    "arrearsRatio": 1.4,
+    "utilisationTrendPct": -0.025
+  },
+  "mroPartners": [
+    {
+      "partnerId": "SYN-MRO-A",
+      "name": "SYN MRO ALPHA",
+      "location": "SYN-HUB-WEST",
+      "capabilities": [
+        "narrow-body",
+        "regional"
+      ],
+      "dailyRate": 15800,
+      "currency": "USD",
+      "slots": [
+        {
+          "slotId": "SYN-SLOT-A1",
+          "start": "+P13D",
+          "capacityDays": 13
+        },
+        {
+          "slotId": "SYN-SLOT-A2",
+          "start": "+P27D",
+          "capacityDays": 15
+        }
+      ]
+    },
+    {
+      "partnerId": "SYN-MRO-B",
+      "name": "SYN MRO BRAVO",
+      "location": "SYN-HUB-SOUTH",
+      "capabilities": [
+        "narrow-body",
+        "wide-body"
+      ],
+      "dailyRate": 20300,
+      "currency": "USD",
+      "slots": [
+        {
+          "slotId": "SYN-SLOT-B1",
+          "start": "+P20D",
+          "capacityDays": 21
+        },
+        {
+          "slotId": "SYN-SLOT-B2",
+          "start": "+P41D",
+          "capacityDays": 26
+        }
+      ]
+    },
+    {
+      "partnerId": "SYN-MRO-C",
+      "name": "SYN MRO CHARLIE",
+      "location": "SYN-HUB-EAST",
+      "capabilities": [
+        "regional",
+        "wide-body"
+      ],
+      "dailyRate": 18700,
+      "currency": "USD",
+      "slots": [
+        {
+          "slotId": "SYN-SLOT-C1",
+          "start": "+P15D",
+          "capacityDays": 11
+        },
+        {
+          "slotId": "SYN-SLOT-C2",
+          "start": "+P34D",
+          "capacityDays": 23
+        }
+      ]
+    }
+  ],
+  "ferryOperators": [
+    {
+      "partnerId": "SYN-FERRY-A",
+      "name": "SYN FERRY ALPHA",
+      "capabilities": [
+        "narrow-body",
+        "regional"
+      ],
+      "pricePerFlight": 36500,
+      "currency": "USD",
+      "permitLeadDays": 4
+    },
+    {
+      "partnerId": "SYN-FERRY-B",
+      "name": "SYN FERRY BRAVO",
+      "capabilities": [
+        "wide-body"
+      ],
+      "pricePerFlight": 87500,
+      "currency": "USD",
+      "permitLeadDays": 6
+    }
+  ],
+  "workScopeDays": {
+    "narrow-body": 8,
+    "regional": 6,
+    "wide-body": 15
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "packVersion": "1.0.5",
+  "documents": [
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/aircraft-summary.txt",
+      "sourceSha256": "797facec4e73b01c29cce31833bdf23ba52a5a29e7db38e9525fec49cb0ea1f2",
+      "pdf": "uploads/case-a/aircraft-summary.pdf",
+      "pdfSha256": "1e2c5773b088f36634a5a429a62bf77f8787b06cef6f53db7532488ada5926b6"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/engine-history-index.txt",
+      "sourceSha256": "25496c7acd38008956ccb921827a5f7988b17148416a0f14af0089772fe13de6",
+      "pdf": "uploads/case-a/engine-history-index.pdf",
+      "pdfSha256": "fc0fdfa7057da1461d56b80b08bd52cb323ae2ed3c70df155bdc63685ab838bf"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/engine-shop-visit.txt",
+      "sourceSha256": "512ac03cddff8a1f55ffde3da9ad905b57ce985a64e61ac1406714946a0dafb1",
+      "pdf": "uploads/case-a/engine-shop-visit.pdf",
+      "pdfSha256": "cd0189f86d3699eca0ab5401b2f934f27886b0e5e4982a8c0ee384693e83aded"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/engine-serial-record.txt",
+      "sourceSha256": "2a8382eb1236c68b8714794806a77b6aa8fb1de61d60c08478ac1222df5bb6c1",
+      "pdf": "uploads/case-a/engine-serial-record.pdf",
+      "pdfSha256": "be310548f2472f45db58e3beb3cf5114f319aa13c44e715ee0953208ec7ab460"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/llp-installation-record.txt",
+      "sourceSha256": "0911f049bbfbfe46f0f60a55fa91520bbee51a2231ac2fbfbf782e0a9e0d83e7",
+      "pdf": "uploads/case-a/llp-installation-record.pdf",
+      "pdfSha256": "bfbe1d93a6b992d0821efcf4b1dee2e308d952fae482a960eb603842abb7728f"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/llp-history-gap.txt",
+      "sourceSha256": "c9546453a24c8dce45f1b8b59932a534b4b8a140b09b0e749c80fd428c599529",
+      "pdf": "uploads/case-a/llp-history-gap.pdf",
+      "pdfSha256": "f570959c9ca242c6d1d693dbe8ca12d63147470880c9b79fd4dd061ca2be5bc8"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/maintenance-log.txt",
+      "sourceSha256": "22594eec6992678adffd68854f898e43038dbbc0dcd582eac4c39fbe1c087f9e",
+      "pdf": "uploads/case-a/maintenance-log.pdf",
+      "pdfSha256": "1205c3b9a2dc045e287ceb105fd2d0efc25d98d70e6d8c079af9ba391670896d"
+    },
+    {
+      "caseId": "cp-case-a",
+      "source": "case-a/records-index.txt",
+      "sourceSha256": "4c7ac42decfb84d6c086b46c0488eef3300444aca25bc0b7b35c7e93c7ad92ba",
+      "pdf": "uploads/case-a/records-index.pdf",
+      "pdfSha256": "15289973d9129a268cce6058f1e3791ef99eb9dfa9f4d3a947cd98a011fb26cd"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/aircraft-summary.txt",
+      "sourceSha256": "ba6d78660a6450fc5a1452802eba5c76f855a0c1e07ed59f175f4a45a52b66b3",
+      "pdf": "uploads/case-b/aircraft-summary.pdf",
+      "pdfSha256": "69cf2a9bd8c3d1ef7f4d5f2ffd424219e49ed0e99edb5afcccfd5a4c553494f3"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/engine-history-index.txt",
+      "sourceSha256": "c412123ce3e3af87381ff6237e49d702bf0ced1816b2711d1dd8eaca22273f7b",
+      "pdf": "uploads/case-b/engine-history-index.pdf",
+      "pdfSha256": "6846353ca65fb31f98b606e4fcc32f956fbf2dbbbf7ab5b3492f87491b85da5c"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/engine-serial-record.txt",
+      "sourceSha256": "01130cf2b6700f244a4645fcf6978ef7b7a1e8eeb179854887f54899990c07b3",
+      "pdf": "uploads/case-b/engine-serial-record.pdf",
+      "pdfSha256": "6a7a095f288047a56b65acd564d4d79436d90f94918845cca4707b3e60a85134"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/engine-shop-visit.txt",
+      "sourceSha256": "e454227805e5fb278a07c73e1d90cf664bc15ab882a8d0102bb1d055c817787e",
+      "pdf": "uploads/case-b/engine-shop-visit.pdf",
+      "pdfSha256": "a6158156d8d604ef11990762ece9e62d300e446b4d6b109972571452dbf8cbee"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/maintenance-log.txt",
+      "sourceSha256": "0e547f904ac4237c4835f464a17bdb9b26b77a5111891740929343a11e91ef94",
+      "pdf": "uploads/case-b/maintenance-log.pdf",
+      "pdfSha256": "d3b4a14bf3ac737d92f87882a482e2d86ad93b61e248803e33f244822c30272a"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/records-index.txt",
+      "sourceSha256": "3d32ff4c25e726476f2d82b6d6ff06d79a0fc0f8f68c0671408211a0a3a83cde",
+      "pdf": "uploads/case-b/records-index.pdf",
+      "pdfSha256": "9325313958bb695df08b8335c2f81db6bd8fefd0703c4b7c07ecf8150a7e5b9d"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/identity-conflict.txt",
+      "sourceSha256": "79032092a73ad984a08beb0791281c873a8dfa76ed7ab413d6c8841bcc349719",
+      "pdf": "uploads/case-b/identity-conflict.pdf",
+      "pdfSha256": "f54eb894970ababdd117fbc011e87d8d59fce22aeba24bc28e08f7a433ba6c48"
+    },
+    {
+      "caseId": "cp-case-b",
+      "source": "case-b/component-release.txt",
+      "sourceSha256": "86419d0f33e8a423282452c54c9c5085cc09a8b9ed84de22395c3e355b8a76c6",
+      "pdf": "uploads/case-b/component-release.pdf",
+      "pdfSha256": "6f9db513f16a6a119de62b44d43ff455cc86047992c58fc776db5f29d672313e"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/aircraft-summary.txt",
+      "sourceSha256": "fdd7fdd609243c16ce66cfe6b7c4e4d85701febdbfa7f70f673d6139b5ea8a38",
+      "pdf": "uploads/case-c/aircraft-summary.pdf",
+      "pdfSha256": "cce78b499659c947af3662d9644d01287fa90b7ffc84d1e47e29c747f17db78c"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/engine-history-index.txt",
+      "sourceSha256": "94b116f11a0a7dde9d6fd192d133a2dd51ba530a24faf407fda0f94aa6eea023",
+      "pdf": "uploads/case-c/engine-history-index.pdf",
+      "pdfSha256": "dd0e409c510910be4b68262d04a5357cc0cf9f7daad077a5f34621777376ebe3"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/engine-serial-record.txt",
+      "sourceSha256": "5c474c6a0cfb72742b872b883bb309d1097d9ae4a36a09bb30457bd3dc5ad950",
+      "pdf": "uploads/case-c/engine-serial-record.pdf",
+      "pdfSha256": "f06cac6e94b5267eb7394cd7f53497d984e994619a6941ff512b9427acdd3c90"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/engine-shop-visit.txt",
+      "sourceSha256": "05607fe87f0b6275a234284e68a3723c91204a6b0fbd6d9deb433c82003cc81f",
+      "pdf": "uploads/case-c/engine-shop-visit.pdf",
+      "pdfSha256": "7604e58f98258313ef3781b22a5a05af4b7b8e33ae77c1772e658036c1125e7b"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/maintenance-log.txt",
+      "sourceSha256": "213e183b60f946dd7c69e9be3d5ed1b0d8fa52c994f261976bcf421767008832",
+      "pdf": "uploads/case-c/maintenance-log.pdf",
+      "pdfSha256": "85afce8989919f2473cf41db5ec714cd0434686ee160c5395e7f43e9b1c3ea3d"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/records-index.txt",
+      "sourceSha256": "c855219829d413fed113956a9a26d9aadde26520a6dd7196a561cc3dc6a54b48",
+      "pdf": "uploads/case-c/records-index.pdf",
+      "pdfSha256": "5e01ce893e8ad1f5d58cf2b357b5e58c7ba7fe563a3c30ed7e72202bd145e74a"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/blocked-document.txt",
+      "sourceSha256": "29fd530d6b9ac3fdba72d9e0c2c8a65ffac7dd5cbc956b46edbd367055fb6d2c",
+      "pdf": "uploads/case-c/blocked-document.pdf",
+      "pdfSha256": "c2d4d9004f38cd1f7a3ba83383ab7b1075fd7d3d971b2e7e501072266371eeac"
+    },
+    {
+      "caseId": "cp-case-c",
+      "source": "case-c/work-card.txt",
+      "sourceSha256": "fc79437dce5f4ff47120a0bd85af586a711c99dccd456489a021c6c7d9f50d4b",
+      "pdf": "uploads/case-c/work-card.pdf",
+      "pdfSha256": "ac5a2290e27e1e7b53dee1d0d9cbbe7ed5c7a2880dc28025b34e73ab8a3f6a7c"
+    }
+  ]
+}

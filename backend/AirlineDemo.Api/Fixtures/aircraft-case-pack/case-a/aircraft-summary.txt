@@ -1,0 +1,5 @@
+SYNTHETIC AIRCRAFT RECORD
+Case: cp-case-a
+Intake: {{DATE:P0D}}
+Registration label: SYN-CP-A-REG
+Category: narrow-body

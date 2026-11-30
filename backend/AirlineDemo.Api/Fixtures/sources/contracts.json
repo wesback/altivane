@@ -1,0 +1,281 @@
+{
+  "sourceId": "contracts",
+  "records": [
+    {
+      "recordId": "con-clause-return-notice-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "obligation_clause",
+      "synthetic": true,
+      "payload": { "clauseId": "SYN-CL-RET-07", "obligation": "return_condition_report", "noticeWindowStart": "P0D", "noticeWindowEnd": "+P30D", "noticeWindowDays": "30" }
+    },
+    {
+      "recordId": "con-a-clause-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "obligation_clause",
+      "synthetic": true,
+      "payload": { "clauseId": "SYN-CL-RET-A7", "obligation": "return_condition_report", "noticeWindowStart": "+P14D", "noticeWindowEnd": "+P44D", "noticeWindowDays": "30" }
+    },
+    {
+      "recordId": "con-b-clause-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "obligation_clause",
+      "synthetic": true,
+      "payload": { "clauseId": "SYN-CL-RET-B7", "obligation": "return_condition_report", "noticeWindowStart": "-P11D", "noticeWindowEnd": "+P19D", "noticeWindowDays": "30" }
+    },
+    {
+      "recordId": "con-c-clause-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "obligation_clause",
+      "synthetic": true,
+      "payload": { "clauseId": "SYN-CL-RET-C7", "obligation": "return_condition_report", "noticeWindowStart": "P0D", "noticeWindowEnd": "+P30D", "noticeWindowDays": "30" }
+    },
+    {
+      "recordId": "con-specialist-sanctions-eu-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-EU", "topic": "sanctions", "result": "specialist_review_required", "regime": "EU" }
+    },
+    {
+      "recordId": "con-specialist-sanctions-us-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-US", "topic": "sanctions", "result": "specialist_review_required", "regime": "US" }
+    },
+    {
+      "recordId": "con-specialist-sanctions-uk-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-UK", "topic": "sanctions", "result": "not_assessed", "regime": "UK" }
+    },
+    {
+      "recordId": "con-specialist-cape-town-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-CAPE-TOWN", "topic": "cape_town", "result": "specialist_review_required" }
+    },
+    {
+      "recordId": "con-cape-town-interest-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "cape_town_interest",
+      "synthetic": true,
+      "payload": {
+        "internationalInterestRef": "SYN-INT-CT-001",
+        "registrationRef": "SYN-REG-CT-001",
+        "idera": "not_recorded",
+        "stateDeclarationNoted": false
+      }
+    },
+    {
+      "recordId": "con-specialist-ifrs16-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-IFRS16", "topic": "ifrs16", "result": "not_assessed" }
+    },
+    {
+      "recordId": "con-specialist-gdpr-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-GDPR", "topic": "gdpr", "result": "not_assessed" }
+    },
+    {
+      "recordId": "con-specialist-other-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-001",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-OTHER", "topic": "other", "result": "specialist_review_required" }
+    },
+    {
+      "recordId": "con-cp-a-return-notice-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "cp-case-a",
+      "kind": "obligation_clause",
+      "synthetic": true,
+      "payload": { "clauseId": "SYN-CL-CP-A7", "obligation": "return_condition_report", "noticeWindowStart": "P0D", "noticeWindowEnd": "+P30D", "noticeWindowDays": "30" }
+    },
+    {
+      "recordId": "con-a-cape-town-interest-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "cape_town_interest",
+      "synthetic": true,
+      "payload": {
+        "internationalInterestRef": "SYN-INT-CT-A01",
+        "registrationRef": "SYN-REG-CT-A01",
+        "idera": "present",
+        "stateDeclarationNoted": true
+      }
+    },
+    {
+      "recordId": "con-a-specialist-cape-town-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-CAPE-TOWN-A", "topic": "cape_town", "result": "specialist_review_required" }
+    },
+    {
+      "recordId": "con-a-specialist-ifrs16-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-IFRS16-A", "topic": "ifrs16", "result": "not_assessed" }
+    },
+    {
+      "recordId": "con-a-specialist-sanctions-eu-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-EU-A", "topic": "sanctions", "result": "not_assessed", "regime": "EU" }
+    },
+    {
+      "recordId": "con-a-specialist-sanctions-us-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-US-A", "topic": "sanctions", "result": "not_assessed", "regime": "US" }
+    },
+    {
+      "recordId": "con-a-specialist-sanctions-uk-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-a",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-UK-A", "topic": "sanctions", "result": "not_assessed", "regime": "UK" }
+    },
+    {
+      "recordId": "con-b-cape-town-interest-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "cape_town_interest",
+      "synthetic": true,
+      "payload": {
+        "internationalInterestRef": "SYN-INT-CT-B01",
+        "registrationRef": "SYN-REG-CT-B01",
+        "idera": "not_recorded",
+        "stateDeclarationNoted": false
+      }
+    },
+    {
+      "recordId": "con-b-specialist-cape-town-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-CAPE-TOWN-B", "topic": "cape_town", "result": "specialist_review_required" }
+    },
+    {
+      "recordId": "con-b-specialist-ifrs16-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-IFRS16-B", "topic": "ifrs16", "result": "specialist_review_required" }
+    },
+    {
+      "recordId": "con-b-specialist-sanctions-eu-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-EU-B", "topic": "sanctions", "result": "specialist_review_required", "regime": "EU" }
+    },
+    {
+      "recordId": "con-b-specialist-sanctions-us-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-US-B", "topic": "sanctions", "result": "not_assessed", "regime": "US" }
+    },
+    {
+      "recordId": "con-b-specialist-sanctions-uk-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-b",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-UK-B", "topic": "sanctions", "result": "not_assessed", "regime": "UK" }
+    },
+    {
+      "recordId": "con-c-specialist-ifrs16-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-IFRS16-C", "topic": "ifrs16", "result": "not_assessed" }
+    },
+    {
+      "recordId": "con-c-specialist-sanctions-eu-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-EU-C", "topic": "sanctions", "result": "not_assessed", "regime": "EU" }
+    },
+    {
+      "recordId": "con-c-specialist-sanctions-us-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-US-C", "topic": "sanctions", "result": "not_assessed", "regime": "US" }
+    },
+    {
+      "recordId": "con-c-specialist-sanctions-uk-001",
+      "recordVersion": 1,
+      "asOf": "P0D",
+      "caseId": "case-c",
+      "kind": "specialist_flag",
+      "synthetic": true,
+      "payload": { "relatedRequirementId": "REQ-SANCTIONS-UK-C", "topic": "sanctions", "result": "not_assessed", "regime": "UK" }
+    }
+  ]
+}

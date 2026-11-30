@@ -1,0 +1,7 @@
+SYNTHETIC AIRCRAFT RECORD
+Case: cp-case-c
+Registration label: SYN-CP-C-REG
+Airframe: AIRFRAME-CP-C-003
+Category: wide-body; model SYN-WB-300
+Engine: ENG-CP-C-001
+Supporting records are listed in the case index.

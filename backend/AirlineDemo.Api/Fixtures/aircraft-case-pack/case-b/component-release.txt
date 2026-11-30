@@ -1,0 +1,3 @@
+SYNTHETIC FAN-DISK ENTRY
+Part: FAN-DISK-CP-B-021
+Related maintenance: {{DATE:-P36D}}

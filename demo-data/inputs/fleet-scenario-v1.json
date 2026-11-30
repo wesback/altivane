@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1",
+  "lessees": [
+    { "slotId": "lessee-01" },
+    { "slotId": "lessee-02" },
+    { "slotId": "lessee-03" }
+  ],
+  "mros": [
+    { "slotId": "mro-01" }
+  ],
+  "aircraft": [
+    {
+      "slotId": "aircraft-01",
+      "registration": "SYN-FLEET-01",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-01",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "redelivery-due",
+      "story": "A return review needs signed part history and two reconciliations: usage and reserves.",
+      "caseId": "case-001"
+    },
+    {
+      "slotId": "aircraft-02",
+      "registration": "SYN-FLEET-02",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-01",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "in-service",
+      "story": "The records queue is checked while the lease continues.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-03",
+      "registration": "SYN-FLEET-03",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-01",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "in-service",
+      "story": "Reserve entries are checked against supporting lease records.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-04",
+      "registration": "SYN-FLEET-04",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-02",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "in-service",
+      "story": "Maintenance records are monitored during the lease.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-05",
+      "registration": "SYN-FLEET-05",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-02",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "mid-transition",
+      "story": "Transition preparation includes a planned maintenance package.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-06",
+      "registration": "SYN-FLEET-06",
+      "airframeFamily": "SYN-NB-100",
+      "engineFamily": "SYN-ENG-100",
+      "lesseeSlotId": "lessee-02",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "mid-transition",
+      "story": "The handover team is gathering records for transfer.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-07",
+      "registration": "SYN-FLEET-07",
+      "airframeFamily": "SYN-RJ-200",
+      "engineFamily": "SYN-ENG-200",
+      "lesseeSlotId": "lessee-03",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "in-service",
+      "story": "This regional jet is allocated to an ongoing lease.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-08",
+      "registration": "SYN-FLEET-08",
+      "airframeFamily": "SYN-RJ-200",
+      "engineFamily": "SYN-ENG-200",
+      "lesseeSlotId": "lessee-03",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "redelivery-due",
+      "story": "Return evidence and a draft notice await reviewer attention.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-09",
+      "registration": "SYN-FLEET-09",
+      "airframeFamily": "SYN-RJ-200",
+      "engineFamily": "SYN-ENG-200",
+      "lesseeSlotId": "lessee-03",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "problem",
+      "story": "A reviewer must investigate an unresolved records mismatch.",
+      "caseId": null
+    },
+    {
+      "slotId": "aircraft-10",
+      "registration": "SYN-FLEET-10",
+      "airframeFamily": "SYN-RJ-200",
+      "engineFamily": "SYN-ENG-200",
+      "lesseeSlotId": "lessee-03",
+      "mroSlotId": "mro-01",
+      "lifecycleCategory": "mid-transition",
+      "story": "The transition team is collecting inspection records.",
+      "caseId": null
+    }
+  ],
+  "hero": {
+    "cleanChecks": [
+      "Source scope and version provenance",
+      "Document intake and indexing",
+      "Single-currency reserve arithmetic"
+    ],
+    "discrepancies": [
+      "Missing LLP history",
+      "Reserve calculation discrepancy",
+      "Cross-source utilization disagreement"
+    ]
+  }
+}

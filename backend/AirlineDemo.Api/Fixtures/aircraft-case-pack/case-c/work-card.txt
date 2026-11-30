@@ -1,0 +1,5 @@
+SYNTHETIC WORK CARD
+Card: WC-CP-C-003
+Airframe: AIRFRAME-CP-C-003
+Landing-gear inspection: complete.
+Card status: closed; no remaining task.

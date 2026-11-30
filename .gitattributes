@@ -1,0 +1,20 @@
+*.sh text eol=lf
+.github/workflows/*.yml text eol=lf
+*.pdf -text
+backend/AirlineDemo.Api/Fixtures/sources/*.json text eol=lf
+backend/AirlineDemo.Api/Fixtures/aircraft-case-pack/*.json text eol=lf
+backend/AirlineDemo.Api/Fixtures/aircraft-case-pack/**/*.txt text eol=lf
+backend/AirlineDemo.Api/Fixtures/synthetic-journey/*.txt text eol=lf
+backend/AirlineDemo.Api/Agents/Fixtures/agent-integrations-v1.json text eol=lf
+backend/DemoCaseGenerator/Fixtures/FoundryEvaluation/*.json text eol=lf
+backend/AirlineDemo.Api.Tests/Fixtures/FoundryEvaluation/v5/*.json text eol=lf
+backend/AirlineDemo.Api.Tests/Fixtures/FoundryEvaluation/v5/*.jsonl text eol=lf
+backend/AirlineDemo.Api.Tests/Fixtures/DemoCase/expected.json text eol=lf
+backend/AirlineDemo.Api.Tests/Fixtures/SupervisorEvaluation/v1/*.json text eol=lf
+demo-data/inputs/**/*.json text eol=lf
+demo-data/FICTIONAL_ENTITIES.md text eol=lf
+demo-data/documents/documents-manifest-v1.json text eol=lf
+frontend/src/journey/aircraft-profiles.generated.json text eol=lf
+docs/demo/materials/** text eol=lf
+docs/demo/materials/**/*.pdf -text
+*.xlsx -text

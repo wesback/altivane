@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "caseId": "cp-case-a",
+      "folder": "case-a",
+      "title": "A component history gap",
+      "model": "Fictional Aero SYN-NB-100",
+      "question": "What can a reviewer conclude without a signed component history?",
+      "focus": "LLP-DISK-CP-A-017",
+      "story": "The packet records a disk installation but omits its signed life history. A finding decision does not certify the aircraft.",
+      "documents": ["llp-installation-record", "llp-history-gap", "records-index"],
+      "seededGate": "Legal review follows simulated technical and finance decisions",
+      "recommendation": "Show the gap, seek the signed history and leave the disposition to the responsible reviewer."
+    },
+    {
+      "caseId": "cp-case-b",
+      "folder": "case-b",
+      "title": "An unresolved engine identity",
+      "model": "Fictional Regional SYN-RJ-200",
+      "question": "How should conflicting engine identifiers be resolved?",
+      "focus": "ENG-CP-B-001 / ENG-CP-B-009",
+      "story": "The installation and shop records name different engines. Neither identifier is preferred by the supplied evidence.",
+      "documents": ["engine-serial-record", "engine-shop-visit", "identity-conflict"],
+      "seededGate": "Finance review follows a simulated technical decision",
+      "recommendation": "Route the disagreement for reconciliation before drawing conclusions about either engine."
+    },
+    {
+      "caseId": "cp-case-c",
+      "folder": "case-c",
+      "title": "A processing failure after completed work",
+      "model": "Fictional Aero SYN-WB-300",
+      "question": "What does a processing failure say about a completed inspection?",
+      "focus": "MLG-CP-C-003",
+      "story": "The sample records describe completed maintenance and a closed landing-gear work card. The optional blocked run depicts retryable processing, not an omitted inspection.",
+      "documents": ["blocked-document", "work-card", "maintenance-log"],
+      "seededGate": "Technical review has a simulated package processing block that the presenter can reset",
+      "recommendation": "Keep document availability separate from condition. Retry processing or request another report."
+    }
+  ],
+  "mockups": [
+    {
+      "file": "records-request",
+      "title": "Request for signed component history",
+      "subtitle": "Case A | SYN-CP-A-REG | Correspondence mockup",
+      "paragraphs": [
+        "UNSENT SYNTHETIC DRAFT. This example does not deliver a message or serve notice.",
+        "Request: SYN-REQ-A-017. Sender: example technical records desk. Recipient: example outgoing-lessee records desk.",
+        "Subject: Obtain the signed history for LLP-DISK-CP-A-017, installed on ENG-CP-A-001.",
+        "The installation appears in llp-installation-record.txt. The gap appears in llp-history-gap.txt and records-index.txt.",
+        "Provide the signed history together with references that support its trace. An installation entry alone does not establish a continuous history.",
+        "Timing remains for the technical reviewer to agree; the sample provides no calendar deadline.",
+        "Status: finding open pending verification. No reviewer or outbound approval has been recorded.",
+        "Rehearsal: open the supporting passage, explain the request and make clear that the draft was not sent."
+      ]
+    },
+    {
+      "file": "reserve-reconciliation",
+      "title": "Maintenance reserve reconciliation",
+      "subtitle": "Finance workshop | Illustrative worksheet, not an API calculation",
+      "paragraphs": [
+        "ILLUSTRATIVE WORKSHEET - NOT AN INVOICE. The amounts are separate from the application's fixture values.",
+        "Sample period SYN-PERIOD-01; example contract line is an engine-hour reserve in EUR.",
+        "Example use: 212 hours. Rate: EUR 130 per hour. Calculation: 212 x 130 = EUR 27,560.",
+        "Example payment: EUR 26,190. Difference: EUR 27,560 less EUR 26,190 = EUR 1,370.",
+        "Another 12 hours at the same rate would add EUR 1,560. This does not measure a recovery.",
+        "The finance reviewer should compare use and rate against pinned sources, explain discrepancies and record a reason for the decision.",
+        "Show the application's own values on its reserve screen. This sheet is not imported, computed or approved by the API.",
+        "The example does not issue an invoice, post an entry, give an accounting opinion or collect funds."
+      ]
+    },
+    {
+      "file": "transition-decision",
+      "title": "Transition decision briefing",
+      "subtitle": "Executive mockup | Evidence, options and accountable decisions",
+      "paragraphs": [
+        "SAMPLE BRIEFING - NOT A RELEASE CERTIFICATE OR LEGAL ADVICE.",
+        "Proposed decision: keep accountable people at the review gates and address the most consequential records issue first.",
+        "Case A lacks a signed LLP history. Ask for the record; installation alone cannot establish remaining life.",
+        "Case B lists ENG-CP-B-001 and ENG-CP-B-009. Refer the conflict for reconciliation instead of choosing one.",
+        "Case C describes completed maintenance. If processing is blocked, retry or obtain the report again; failure to process is not proof of missing work.",
+        "Choices include proceeding without verification (not recommended), delaying every aircraft, or sending each issue to its responsible reviewer (recommended).",
+        "Technical review addresses findings, finance review addresses reserves and legal review addresses obligations. Seeded approvals are simulated, not observed decisions.",
+        "Illustration only: EUR 7,200 daily exposure for 4 days is EUR 28,800. Platform and process costs are needed for net benefit; no saving is claimed.",
+        "This briefing does not demonstrate partner negotiation, live sanctions or credit screening, regulatory filing or actual release certification."
+      ]
+    },
+    {
+      "file": "handover-checklist",
+      "title": "Return-readiness handover checklist",
+      "subtitle": "Presenter and reviewer mockup | Manual rehearsal record",
+      "paragraphs": [
+        "EXAMPLE REHEARSAL CHECKLIST. An unchecked item is not proof that an action occurred.",
+        "[ ] Verify that the aircraft and organisations are invented; note the application version and rehearsal date.",
+        "[ ] Use a fresh case-state path. Check that the three seeded hangar cases load at different gates.",
+        "[ ] Inspect the history-gap and serial-conflict passages and check case, page and basis version.",
+        "[ ] Upload the eight PDFs from one case folder. Note the receipt and each acceptance or rejection.",
+        "[ ] Record whether investigation ran, refused or was simulated; parsing alone does not establish model availability.",
+        "[ ] Hand off between roles and inspect the audit entry. A hidden button does not establish server-side authorisation.",
+        "[ ] As Demo presenter, reset the optional blocked Case C run; verify the new selection and retained history.",
+        "[ ] Try the non-3D view and separate measured latency, cost and evaluation results from estimates.",
+        "[ ] Record limits and next checks; verify that no real invoice, notice, certification or external action occurred."
+      ]
+    }
+  ]
+}

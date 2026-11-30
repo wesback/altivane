@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1",
+  "caseId": "case-001",
+  "technical": {
+    "engineSerial": "EN-SYN-4163"
+  },
+  "maintenance": {
+    "aircraftId": "SYN-AC001"
+  },
+  "finance": {
+    "leaseId": "SYN-LEASE-001"
+  },
+  "records": {
+    "documentIds": ["DOC-01", "DOC-03", "DOC-02"]
+  },
+  "contracts": {
+    "clauseIds": ["SYN-CL-RET-07"]
+  },
+  "sources": {
+    "technical": {
+      "recordIds": [
+        "tech-airworthiness-001",
+        "tech-component-001",
+        "tech-utilization-prior-period",
+        "tech-utilization-reference-month",
+        "tech-applicability-001",
+        "tech-app-cape-town-001",
+        "tech-app-gdpr-001",
+        "tech-app-ifrs16-001",
+        "tech-app-sanctions-eu-001",
+        "tech-app-sanctions-us-001",
+        "tech-app-sanctions-uk-001"
+      ]
+    },
+    "maintenance": {
+      "recordIds": ["mx-wp-001", "mx-task-card-001"]
+    },
+    "finance": {
+      "recordIds": [
+        "fin-lease-001",
+        "fin-reserve-rate-hour-prior",
+        "fin-reserve-rate-hour-current",
+        "fin-reserve-rate-cycle-current"
+      ]
+    },
+    "records": {
+      "recordIds": ["rec-doc-arr-0011", "rec-doc-arr-0012", "rec-doc-arr-0013"]
+    },
+    "contracts": {
+      "recordIds": [
+        "con-clause-return-notice-001",
+        "con-specialist-sanctions-eu-001",
+        "con-specialist-sanctions-us-001",
+        "con-specialist-sanctions-uk-001",
+        "con-specialist-cape-town-001",
+        "con-cape-town-interest-001",
+        "con-specialist-ifrs16-001",
+        "con-specialist-gdpr-001",
+        "con-specialist-other-001"
+      ]
+    }
+  }
+}

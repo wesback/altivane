@@ -1,0 +1,4 @@
+SYNTHETIC LANDING-GEAR REPORT
+Airframe: AIRFRAME-CP-C-003
+Inspection: complete; no open findings recorded.
+The optional blocked variant represents retryable processing, not an omitted inspection.

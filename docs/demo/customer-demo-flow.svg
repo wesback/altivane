@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Synthetic evidence workflow</title>
+  <desc id="description">Five simulated sources supply the application API. The API scopes evidence, applies deterministic rules, and prepares packets for five advisory specialists. A human reviewer makes decisions. No customer system or live model execution is represented.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#19223f"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #19223f; }
+      .heading { font-size: 46px; font-weight: 700; }
+      .caption { font-size: 24px; }
+      .label { font-size: 26px; font-weight: 700; }
+      .detail { font-size: 22px; }
+      .box { fill: #ffffff; stroke: #19223f; stroke-width: 3; }
+      .accent { fill: #e6f0e4; stroke: #3d7339; stroke-width: 3; }
+      .flow { fill: none; stroke: #19223f; stroke-width: 4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#f7f7f8"/>
+  <text class="heading" x="80" y="95">Synthetic evidence workflow</text>
+  <text class="caption" x="80" y="145">Illustrative only: no customer systems or live model run are shown.</text>
+
+  <rect class="accent" x="80" y="235" width="290" height="355" rx="18"/>
+  <text class="label" x="110" y="285">Simulated sources</text>
+  <text class="detail" x="110" y="335">Technical</text>
+  <text class="detail" x="110" y="380">Maintenance</text>
+  <text class="detail" x="110" y="425">Finance</text>
+  <text class="detail" x="110" y="470">Records</text>
+  <text class="detail" x="110" y="515">Contracts</text>
+
+  <rect class="box" x="470" y="285" width="300" height="255" rx="18"/>
+  <text class="label" x="500" y="335">Application API</text>
+  <text class="detail" x="500" y="385">Role and case scope</text>
+  <text class="detail" x="500" y="430">Versioned evidence</text>
+  <text class="detail" x="500" y="475">Audit records</text>
+  <path class="flow" d="M370 412 H465"/>
+
+  <rect class="box" x="875" y="235" width="300" height="155" rx="18"/>
+  <text class="label" x="905" y="285">Workflow rules</text>
+  <text class="detail" x="905" y="335">Checks and calculations</text>
+  <path class="flow" d="M770 350 H820 V312 H870"/>
+
+  <rect class="box" x="875" y="435" width="300" height="155" rx="18"/>
+  <text class="label" x="905" y="485">Five specialists</text>
+  <text class="detail" x="905" y="535">Scoped packets; no tools</text>
+  <path class="flow" d="M770 475 H820 V512 H870"/>
+
+  <rect class="accent" x="1275" y="340" width="245" height="150" rx="18"/>
+  <text class="label" x="1305" y="390">Human reviewer</text>
+  <text class="detail" x="1305" y="440">Makes decisions</text>
+  <path class="flow" d="M1175 312 H1225 V390 H1270"/>
+  <path class="flow" d="M1175 512 H1225 V440 H1270"/>
+
+  <text class="caption" x="80" y="740">Advisory output does not approve aircraft release or replace human judgment.</text>
+  <text class="caption" x="80" y="790">Any customer integration requires a separate design and verification.</text>
+</svg>
