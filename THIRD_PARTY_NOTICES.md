@@ -924,6 +924,10 @@ Note: Usage of the fonts and icons referenced in Fluent UI React is subject to t
 
 ### @fluentui/react-icons 2.0.344
 
+Copyright (c) 2020 Microsoft Corporation
+
+Source: https://raw.githubusercontent.com/microsoft/fluentui-system-icons/f1260014e8a4fcfa6777182fd6cf082fc5e952d8/LICENSE
+
 Licensed under MIT. The package does not include a license file; see the standard text below.
 
 ### @fluentui/react-image 9.4.6

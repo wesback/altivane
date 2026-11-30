@@ -11,6 +11,11 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputPath = join(root, 'THIRD_PARTY_NOTICES.md');
 const noticeFile = /^(licen[cs]e|copying|notice)(\.(md|txt|markdown))?$/i;
+const fluentIconsNotice = {
+  version: '2.0.344',
+  copyright: 'Copyright (c) 2020 Microsoft Corporation',
+  source: 'https://raw.githubusercontent.com/microsoft/fluentui-system-icons/f1260014e8a4fcfa6777182fd6cf082fc5e952d8/LICENSE',
+};
 
 const STANDARD_TEXTS = {
   MIT: `Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -71,6 +76,10 @@ function npmPackages() {
       const directory = join(root, 'frontend', key);
       if (!existsSync(directory)) throw new Error(`Run npm ci --prefix frontend first; missing ${key}`);
       const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
+      const verifiedNotice = manifest.name === '@fluentui/react-icons' ? fluentIconsNotice : undefined;
+      if (verifiedNotice && value.version !== verifiedNotice.version) {
+        throw new Error(`Review the upstream license for ${manifest.name} ${value.version} before generating notices`);
+      }
       const author = typeof manifest.author === 'string' ? manifest.author : manifest.author?.name;
       return {
         name: key.slice('node_modules/'.length).replace(/\/node_modules\//g, ' > '),
@@ -78,6 +87,7 @@ function npmPackages() {
         license: value.license ?? manifest.license ?? 'UNKNOWN',
         source: `https://www.npmjs.com/package/${manifest.name}/v/${value.version}`,
         copyright: author ? `Copyright (c) ${author}` : '',
+        verifiedNotice,
         files: noticeFiles(directory),
       };
     });
@@ -154,10 +164,13 @@ function render() {
   lines.push('## Package license and notice texts', '');
   for (const entry of all) {
     lines.push(`### ${entry.name} ${entry.version}`, '');
+    if (entry.verifiedNotice) {
+      lines.push(entry.verifiedNotice.copyright, '', `Source: ${entry.verifiedNotice.source}`, '');
+    }
     if (entry.files.length) {
       for (const file of entry.files) lines.push(`From \`${file.name}\`:`, '', '```text', file.text, '```', '');
     } else {
-      if (entry.copyright) lines.push(entry.copyright, '');
+      if (entry.copyright && !entry.verifiedNotice) lines.push(entry.copyright, '');
       lines.push(`Licensed under ${entry.license}. The package does not include a license file; see the standard text below.`, '');
     }
   }
