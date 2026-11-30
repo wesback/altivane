@@ -47,6 +47,7 @@ describe('public-safe readiness README', () => {
   });
 
   it('README_links_resolve_and_name_the_evidence', () => {
+    expect(readme).toMatch(/!\[[^\]]*synthetic aircraft[^\]]*\]\(docs\/demo\/journey-board\.png\)/);
     const requiredLinks = [
       'docs/aircraft-return-readiness/README.md',
       'docs/aircraft-return-readiness/rehearsal-evidence.md',

@@ -10,6 +10,8 @@ package, inspect the evidence, and record simulated decisions. The ASP.NET Core
 API owns workflow state, policy, and deterministic decisions. A React and
 TypeScript interface presents the journey.
 
+![Journey board showing synthetic aircraft and return-review stages](docs/demo/journey-board.png)
+
 ## Fictional scenario
 
 The aircraft, companies, people, records, notices, invoices, and decisions are
